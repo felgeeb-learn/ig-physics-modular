@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edexcel IGCSE Physics (Modular) – Lessons and Practice</title>
+<meta name="claude:search" content="Edexcel International GCSE Physics modular 4XPH1 lessons, Unit 1 and Unit 2, keywords, exam technique, tips, worked examples, practice and bonus questions with mark schemes, English with Arabic">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--panel:#fffdf8;--ink:#1c2430;--mute:#5d6673;--line:#e2ddd2;--acc:#0f5c73;--acc2:#c2721c;--ok:#1f7a4d;--bad:#b23a3a;--soft:#e8f1f3;--warn:#fbf1e3}
+[data-theme=dark]{--bg:#12161c;--panel:#1a2028;--ink:#e6e9ee;--mute:#9aa3af;--line:#2c3440;--acc:#5fb7cf;--acc2:#e3a45a;--ok:#5cc28f;--bad:#e57373;--soft:#1d2c33;--warn:#2d2518}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;unicode-bidi:isolate;color:var(--acc2)}
+p .ar,li .ar,td .ar{display:inline}
+div.ar,p.ar{display:block;text-align:right}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px}
+header h1{font-size:17px;margin:0;font-weight:600}header h1 small{color:var(--mute);font-weight:400}
+header .sp{flex:1}
+button,.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--acc)}button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+[data-theme=dark] button.pri{color:#0b1216}
+.wrap{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 54px)}
+nav{border-right:1px solid var(--line);padding:14px 10px;overflow:auto;position:sticky;top:54px;height:calc(100vh - 54px)}
+nav h4{margin:14px 8px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+nav a{display:block;padding:6px 10px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35}
+nav a small{display:block;direction:rtl;text-align:left;unicode-bidi:plaintext;color:var(--mute);font-family:"IBM Plex Sans Arabic";font-size:12.5px}
+nav a:hover{background:var(--soft)}nav a.on{background:var(--acc);color:#fff}nav a.on small{color:#dfeef2}
+[data-theme=dark] nav a.on{color:#0b1216}[data-theme=dark] nav a.on small{color:#123}
+main{padding:26px clamp(16px,4vw,56px) 80px;max-width:980px}
+.kick{color:var(--acc);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h2.t{font-size:30px;line-height:1.2;margin:6px 0 2px}h2.t+.ar{font-size:20px;margin-bottom:6px}
+.spec{display:inline-block;background:var(--soft);color:var(--acc);border-radius:6px;padding:2px 9px;font-size:13px;margin:6px 0 10px}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0}
+section.card>h3{margin:0 0 8px;font-size:19px;display:flex;align-items:center;gap:10px}
+section.card>h3 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px}
+[data-theme=dark] section.card>h3 .n{color:#0b1216}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:13px}
+td.arc{font-family:"IBM Plex Sans Arabic";direction:rtl;text-align:right;color:var(--acc2)}
+.eqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.eq{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-family:"IBM Plex Mono",monospace;font-size:14px;background:var(--bg)}
+.eq span{display:block;font-family:"IBM Plex Sans";font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;margin-top:4px}
+.eq span.r{color:var(--bad)}.eq span.g{color:var(--ok)}
+ul.tips li,ul.traps li{margin:5px 0}
+.tipbox{border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--panel))}
+.trapbox{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--panel))}
+.exbox{border-left:4px solid var(--acc2);background:var(--warn)}
+.q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.q.bonus{border:2px solid var(--acc2)}
+.qh{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{border-radius:5px;padding:1px 7px;font-size:12px;font-weight:600;background:var(--soft);color:var(--acc)}
+.tag.b{background:var(--acc2);color:#fff}
+.opts{display:grid;gap:6px;margin:8px 0}.opt{text-align:left;padding:8px 12px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+input[type=text],textarea{font:inherit;font-size:15px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+textarea{width:100%;min-height:70px}
+.fb{font-weight:600;font-size:14px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.ms{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.ms.show{display:block}
+.ms table td:first-child{width:46px;color:var(--mute)}.ms table td:nth-child(2){width:52px;font-weight:600;color:var(--acc)}
+.pager{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
+a{color:var(--acc)}
+.hero{background:linear-gradient(135deg,var(--acc),#0b3d4d);color:#fff;border-radius:14px;padding:26px 28px;margin-bottom:10px}
+.hero h2{margin:0 0 8px;font-size:28px}.hero p{margin:6px 0;opacity:.93}.hero .ar{color:#ffd9a8}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.lc{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.lc:hover{border-color:var(--acc)}.lc b{display:block}.lc small{color:var(--mute)}
+.menu{display:none}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}nav{display:none;position:fixed;top:54px;left:0;right:0;bottom:0;height:auto;background:var(--panel);z-index:6}nav.open{display:block}.menu{display:inline-block}}
+@media print{header,nav,.pager,button{display:none!important}.wrap{display:block}.ms{display:block}}
+</style>
+<!-- Corrected IGCSE Physics apps and legacy QR routes -->
+</head>
+<body>
+<header><button class="menu" id="menu">Lessons</button><h1>IGCSE Physics (Modular) <small>· Lessons &amp; practice</small></h1><span class="sp"></span><button id="msall">Show all mark schemes</button><button id="theme">Dark</button></header>
+<div class="wrap"><nav id="nav"></nav><main id="main"><p>Loading…</p></main></div>
+<script>
+let L=[],showAll=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'Light':'Dark';store('les-theme',t)}
+setTheme(store('les-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+$('#msall').onclick=()=>{showAll=!showAll;$('#msall').textContent=showAll?'Hide all mark schemes':'Show all mark schemes';document.querySelectorAll('.ms').forEach(e=>e.classList.toggle('show',showAll))};
+const BANK='<a href="./#build">Question bank</a>';
+function practice(l){
+ curQ=l.questions||[];
+ return '<div class="kick">Lesson '+l.id.slice(1)+' · Practice &amp; mark schemes</div><h2 class="t">'+esc(l.title)+'</h2><div class="ar">'+esc(l.ar)+'</div><p><a href="#'+l.id+'">Read the lesson explanation</a> · <a href="./#browse-'+l.id.slice(1)+'">More questions in the bank</a></p><section class="card"><h3>Questions and mark schemes</h3><p>Try each question first. Open its mark scheme to check your answer.</p>'+curQ.map(qHTML).join('')+'</section>';
+}
+function navHTML(cur){
+ let h='<a href="#home" class="'+(cur==='home'?'on':'')+'">Start here<small>ابدأ من هنا</small></a>';
+ const g=[[0,'Exam technique'],[1,'Unit 1 · Paper 4WPH1/1P'],[2,'Unit 2 · Paper 4WPH2/1P']];
+ for(const [u,name] of g){h+='<h4>'+name+'</h4>';for(const l of L.filter(x=>x.unit===u))h+='<a href="#'+l.id+'" class="'+(cur===l.id?'on':'')+'">'+(l.id==='L0'?'':l.id.slice(1)+'. ')+esc(l.title)+'<small>'+esc(l.ar)+'</small></a>'}
+ h+='<h4>More</h4><a href="./#build">Question bank<small>بنك الأسئلة</small></a><a href="./#mocks">Mock exams<small>امتحانات تجريبية</small></a><a href="#review" class="'+(cur==='review'?'on':'')+'">Syllabus &amp; language review<small>المراجعة المنهجية واللغوية</small></a><a href="#resources" class="'+(cur==='resources'?'on':'')+'">Other resources<small>مصادر إضافية</small></a>';
+ $('#nav').innerHTML=h}
+function qHTML(q,i){
+ const b=q.bonus;let h='<div class="q'+(b?' bonus':'')+'" data-i="'+i+'"><div class="qh"><span class="tag'+(b?' b':'')+'">'+(b?'BONUS ★':'Q'+esc(q.id.split('-')[1]))+'</span><span>'+esc(q.id)+'</span><span>· '+q.marks+' mark'+(q.marks>1?'s':'')+'</span></div><div>'+q.q+'</div>';
+ if(q.type==='mcq'){h+='<div class="opts">'+q.options.map((o,k)=>'<button class="opt" data-k="'+k+'">'+'ABCD'[k]+'&nbsp;&nbsp;'+o+'</button>').join('')+'</div><div class="fb"></div>'}
+ else if(q.type==='num'){h+='<div class="numrow"><input type="text" inputmode="decimal" placeholder="your answer"><span>'+esc(q.unit||'')+'</span><button class="chk">Check</button><span class="fb"></span></div>'}
+ else h+='<textarea placeholder="Write your answer, then compare with the mark scheme"></textarea>';
+ h+='<div><button class="tms">Mark scheme</button></div><div class="ms'+(showAll?' show':'')+'"><table>'+q.ms.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+r[1]+' m</td><td>'+r[2]+'</td></tr>').join('')+'</table></div></div>';
+ return h}
+let curQ=[];
+function lesson(l){
+ let h='<div class="kick">'+(l.unit?'Unit '+l.unit+' · Lesson '+l.id.slice(1):'Lesson 0')+'</div><h2 class="t">'+esc(l.title)+'</h2><div class="ar">'+esc(l.ar)+'</div>'+(l.spec?'<div class="spec">'+esc(l.spec)+'</div>':'')+(l.intro||'');
+ let n=1;
+ for(const s of l.sections||[])h+='<section class="card"><h3><span class="n">'+(n++)+'</span>'+esc(s.h)+'</h3>'+s.html+'</section>';
+ if(l.keywords&&l.keywords.length)h+='<section class="card"><h3>Edexcel keywords <span class="ar">الكلمات المفتاحية</span></h3><table><tr><th>Term</th><th>What the examiner wants</th><th style="text-align:right">بالعربي</th></tr>'+l.keywords.map(k=>'<tr><td><b>'+k[0]+'</b></td><td>'+k[1]+'</td><td class="arc">'+(k[2]||'')+'</td></tr>').join('')+'</table></section>';
+ if(l.equations&&l.equations.length)h+='<section class="card"><h3>Equations <span class="ar">القوانين</span></h3><div class="eqgrid">'+l.equations.map(e=>{const r=/recall/i.test(e[1]);return '<div class="eq">'+e[0]+'<span class="'+(r?'r':'g')+'">'+esc(e[1])+'</span></div>'}).join('')+'</div></section>';
+ if(l.tips&&l.tips.length)h+='<section class="card tipbox"><h3>Tips &amp; tricks <span class="ar">نصائح وتريكات</span></h3><ul class="tips">'+l.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul></section>';
+ if(l.traps&&l.traps.length)h+='<section class="card trapbox"><h3>Exam traps <span class="ar">أخطاء بتضيّع درجات</span></h3><ul class="traps">'+l.traps.map(t=>'<li>'+t+'</li>').join('')+'</ul></section>';
+ if(l.example)h+='<section class="card exbox"><h3>Worked example <span class="ar">مثال محلول</span></h3><p><b>Q.</b> '+l.example.q+'</p><p><b>Answer.</b> '+l.example.a+'</p></section>';
+ curQ=l.questions||[];
+ if(curQ.length){h+='<section class="card"><h3>Practice in the past-paper style <span class="ar">تدريب بنفس أفكار الامتحانات</span></h3><p style="color:var(--mute);font-size:14px">The last two questions are <b>bonus</b> (harder, A* level). For more questions on this lesson, use the '+BANK+' and pick lesson '+l.id.slice(1)+'.</p>'+curQ.map(qHTML).join('')+'</section>'}
+ const i=L.indexOf(l),p=L[i-1],nx=L[i+1];
+ h+='<div class="pager">'+(p?'<a class="btn" href="#'+p.id+'">← '+esc(p.title)+'</a>':'<span></span>')+(nx?'<a class="btn" href="#'+nx.id+'">'+esc(nx.title)+' →</a>':'<a class="btn" href="#review">Syllabus review →</a>')+'</div>';
+ return h}
+const SUPD={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+const PFX={'':1,k:1e3,M:1e6,G:1e9,m:1e-3,'µ':1e-6,'μ':1e-6,u:1e-6,n:1e-9,c:1e-2};
+const TSEC={s:1,sec:1,second:1,seconds:1,min:60,mins:60,minute:60,minutes:60,h:3600,hr:3600,hrs:3600,hour:3600,hours:3600,day:86400,days:86400,year:31536000,years:31536000};
+function parseAns(raw){let s=String(raw==null?'':raw).trim();if(!s)return null;
+ s=s.replace(/[−–—]/g,'-').replace(/\s*[×xX*·]\s*10\s*\^?\s*\(?\s*([-+]?\d+)\s*\)?/,'e$1')
+  .replace(/\s*[×xX*·]\s*10\s*([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/,(m,e)=>'e'+e.replace(/./g,c=>SUPD[c]));
+ s=s.replace(/^([-+]?)\s*10\s*\^\s*([-+]?\d+)/,'$11e$2');
+ s=s.replace(/(\d)[ \u00a0\u202f,](?=\d{3}(?!\d))/g,'$1').replace(/(\d),(\d)/,'$1.$2');
+ const m=s.match(/^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)/);if(!m)return null;
+ const num=m[1],v=parseFloat(num);if(isNaN(v))return null;
+ const mant=num.replace(/^[-+]/,'').split(/[eE]/)[0];let dg=mant.replace('.','').replace(/^0+/,'');if(mant.indexOf('.')<0)dg=dg.replace(/0+$/,'');
+ return {v,sf:Math.max(1,dg.length),rest:s.slice(m[0].length).trim()}}
+function unitFactor(rest,u){rest=(rest||'').replace(/\s+/g,'').replace(/\.$/,'');u=(u||'').replace(/\s+/g,'');
+ if(!rest||!u||u==='—'||rest===u)return 1;const rl=rest.toLowerCase(),ul=u.toLowerCase();
+ if(TSEC[rl]&&TSEC[ul])return TSEC[rl]/TSEC[ul];
+ const pw=b=>{const m=b.match(/^[a-zA-Zµμ]+?([²³]|\^?[23])?$/);if(!m||b.indexOf('/')>=0)return 1;return m[1]?(/2|²/.test(m[1])?2:3):1};
+ for(const p in PFX)for(const q in PFX){if(p===q)continue;if(rest.startsWith(p)&&u.startsWith(q)){const b1=rest.slice(p.length),b2=u.slice(q.length);if(b1&&b1===b2&&b1!=='in'&&b1!=='inute'){const n=pw(b1);return Math.pow(PFX[p]/PFX[q],n)}}}
+ return 1}
+function numOK(a,ans,tol,unit){const P=parseAns(a);if(!P)return null;ans=+ans;let v=P.v*unitFactor(P.rest,unit);
+ if(unit==='%'&&Math.abs(v)<=1&&Math.abs(ans)>1)v*=100;
+ if(/\/s(²|\^?2)/.test(unit||'')||/deceleration/i.test(unit||'')){v=Math.abs(v);ans=Math.abs(ans)}
+ const t=tol==null?0.02:+tol,d=Math.abs(v-ans);if(d<=Math.abs(ans)*t+1e-12)return true;
+ if(P.sf>=2&&v!==0){const place=Math.pow(10,Math.floor(Math.log10(Math.abs(v)))-P.sf+1);if(d<=place*0.5000001&&d<=Math.abs(ans)*0.05)return true}
+ return false}
+function bind(){
+ document.querySelectorAll('.q').forEach(el=>{const q=curQ[+el.dataset.i];if(!q)return;
+  el.querySelector('.tms').onclick=()=>el.querySelector('.ms').classList.toggle('show');
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,f=el.querySelector('.fb');el.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));
+   if(k===q.answer){b.classList.add('right');f.className='fb ok';f.textContent='Correct'}else{b.classList.add('wrong');el.querySelector('.opt[data-k="'+q.answer+'"]').classList.add('right');f.className='fb no';f.textContent='Not quite. The answer is '+'ABCD'[q.answer]+'.'}});
+  const c=el.querySelector('.chk');if(c)c.onclick=()=>{const f=el.querySelector('.fb'),ok=numOK(el.querySelector('input').value,q.answer,q.tol,q.unit);
+   if(ok===null){f.className='fb no';f.textContent='Type a number';return}
+   f.className='fb '+(ok?'ok':'no');f.textContent=ok?'Correct (check your working with the mark scheme)':'Not correct yet. Try again or open the mark scheme.'}})}
+const REVIEW=`<div class="kick">Review</div><h2 class="t">Syllabus &amp; language review</h2><div class="ar">المراجعة المنهجية واللغوية للمذكرة</div>
+<section class="card"><h3>What was checked</h3><p>Every lesson here was written against the <b>Pearson Edexcel International GCSE Physics (Modular) 4XPH1</b> specification. Unit 1 (paper 4WPH1/1P, 1 h 40 min, 90 marks) is lessons 1 to 8. Unit 2 (paper 4WPH2/1P, 1 h 40 min, 90 marks) is lessons 9 to 18. Both units are sat in June and November. The past-paper questions come from the classified booklet of 4PH1 Paper 1P/1PR (2019–2024): 283 questions, mapped to these lessons in the question bank.</p></section>
+<section class="card trapbox"><h3>Content in the booklet's summary sheets that is NOT on the Edexcel spec</h3><p>Students can skip these. They come from other boards (A level or other IGCSEs): <span class="ar">الحاجات دي مش مطلوبة في ايديكسل</span></p>
+<ul><li>Faraday's law as a formula (ε = −NΔΦ/Δt), E = E₀ sin ωt, rms values and back emf. Edexcel only asks for the factors that increase induced voltage and for describing the a.c. generator.</li>
+<li>Bohr model energy levels, and the decay constant N = N₀e<sup>−λt</sup>. Edexcel uses half-life from graphs and tables only.</li>
+<li>Sound intensity and decibels.</li>
+<li>Newton's law of gravitation F = Gm₁m₂/r². Edexcel uses orbital speed v = 2πr/T and qualitative gravity only.</li></ul></section>
+<section class="card trapbox"><h3>Corrections</h3><ul>
+<li><b>g = 10 N/kg</b> (and 10 m/s²) in Edexcel IGCSE, not 9.8 or 9.81. Using 9.8 usually still scores but gives a different final answer from the mark scheme.</li>
+<li>Write <b>weight</b> in newtons and <b>mass</b> in kilograms. Do not say "weight of 5 kg".</li>
+<li>Write <b>"thermal energy"</b>, not "heat energy", and <b>"store"</b> language for energy (kinetic store, gravitational store, etc.).</li>
+<li>Write <b>"current"</b> not "electricity", and say current flows <b>through</b> a component while potential difference is <b>across</b> it.</li>
+<li>In radioactivity, say <b>"nucleus"</b> not "atom" when describing decay.</li></ul></section>
+<section class="card"><h3>Language</h3><p>The booklet is scanned, and its summary sheets mix notation from several boards. The lessons here use the exact wording style of Edexcel mark schemes so that students learn the phrases that score. Arabic is used only for short explanations, never for the scoring phrases.</p>
+<p class="ar">الشرح بالإنجليزي عشان الطالب يتعود على كلمات الامتحان، والعربي للتوضيح بس.</p></section>
+<section class="card exbox"><h3>About the mark schemes</h3><p>The booklet has question papers only. The mark schemes in the lessons and in the question bank are <b>model mark schemes written in the Edexcel style</b> (one mark per creditworthy point, method marks for working). They are not the official Pearson documents. For a final check of a past-paper question, compare with the official mark scheme from the Pearson website.</p></section>
+<section class="card"><h3>Equation sheet</h3><p>Pearson publishes an equations list for the modular papers (for example the June 2025 4WPH1/4WPH2 list). Check the current list on the Pearson qualification page. Equations marked <b>recall</b> in these lessons must still be learnt, because students must choose and rearrange them quickly.</p></section>`;
+const RES=`<div class="kick">Resources</div><h2 class="t">Other resources</h2><div class="ar">مصادر إضافية موثوقة</div>
+<section class="card"><ul>
+<li><a href="https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/physics-2024-modular.html" target="_blank" rel="noopener">Pearson: International GCSE Physics (Modular) qualification page</a>. Specification, past papers, mark schemes and examiner reports.</li>
+<li><a href="https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Physics/2024/specification-and-sample-assessments/international-gcse-physics-modular-sams.pdf" target="_blank" rel="noopener">Pearson: Sample assessment materials (SAMs) for the modular papers</a></li>
+<li><a href="https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/General/pearson-edexcel-guide-to-modular-international-gcse.pdf" target="_blank" rel="noopener">Pearson: Guide to modular International GCSE</a></li>
+<li><a href="https://www.savemyexams.com/learning-hub/exam-specifications/igcse/physics/edexcel/modular/" target="_blank" rel="noopener">Save My Exams: 4XPH1 specification mapped to topics</a> and <a href="https://www.savemyexams.com/igcse/physics/edexcel/modular/24/unit-1/revision-notes" target="_blank" rel="noopener">Unit 1 revision notes</a></li>
+<li><a href="https://www.physicsandmathstutor.com/physics-revision/igcse-edexcel/" target="_blank" rel="noopener">Physics &amp; Maths Tutor: Edexcel IGCSE topic questions and past papers</a></li>
+<li><a href="https://phet.colorado.edu/en/simulations/filter?subjects=physics" target="_blank" rel="noopener">PhET simulations</a> (circuits, waves, gas properties, radioactive decay) for class demonstrations.</li></ul></section>`;
+function home(){let h='<div class="hero"><h2>IGCSE Physics, the Edexcel way</h2><p>19 lessons that follow the Edexcel modular spec. Each lesson has the key ideas, the scoring keywords, the equations, tips, exam traps, a worked example and 8 questions in the past-paper style, including 2 hard bonus questions with mark schemes.</p><p class="ar">كل درس فيه الشرح، الكلمات المفتاحية، القوانين، التريكات، مثال محلول، و٨ أسئلة منهم سؤالين bonus صعبين.</p></div>';
+ h+='<section class="card"><h3>How to use it</h3><p><a href="./#build">Question bank</a> · <a href="./#mocks">Mock exams</a></p><ol><li>Start with <a href="#L0">Lesson 0, exam technique</a>. It explains command words and how marks are given.</li><li>Study a lesson, then try its questions <b>before</b> opening the mark scheme.</li><li>Then use the question bank to build a random exam on the lessons you finished, and read the weakness report.</li></ol></section>';
+ for(const [u,n] of [[1,'Unit 1'],[2,'Unit 2']]){h+='<h3>'+n+'</h3><div class="grid2">'+L.filter(x=>x.unit===u).map(l=>'<a class="lc" href="#'+l.id+'"><b>'+l.id.slice(1)+'. '+esc(l.title)+'</b><small class="ar">'+esc(l.ar)+'</small></a>').join('')+'</div>'}
+ return h}
+function route(){const id=(location.hash||'#home').slice(1);navHTML(id);$('#nav').classList.remove('open');curQ=[];
+ const p=/^practice-(L[1-9]\d*)$/.exec(id),l=L.find(x=>x.id===(p?p[1]:id));$('#main').innerHTML=l?(p?practice(l):lesson(l)):id==='review'?REVIEW:id==='resources'?RES:home();bind();scrollTo(0,0);
+ try{window.claude&&claude.hot&&claude.hot.snapshot&&claude.hot.snapshot({view:id})}catch(e){}}
+fetch('lessons.json').then(r=>r.json()).then(d=>{L=d;addEventListener('hashchange',route);route()}).catch(()=>{$('#main').innerHTML='<p>Could not load the lessons. Reload the page.</p>'});
+</script>
+</body></html>
