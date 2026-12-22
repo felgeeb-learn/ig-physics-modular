@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IGCSE Physics (Modular) – Question Bank and Mock Exams</title>
-<meta name="claude:search" content="Edexcel IGCSE Physics question bank: 262 past-paper questions (2019-2024) typed out as interactive text with redrawn diagrams and graphs plus 144 new Edexcel-style questions, random cumulative exam builder by lesson, mark schemes, self-marking, weakness analysis report, 4 mock exams">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -63,15 +62,15 @@ table.rep{border-collapse:collapse;width:100%;font-size:14.5px}table.rep td,tabl
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .mock{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.mock b{font-size:18px}
 @media print{header,.sticky,.qfoot,button{display:none!important}.ms,.pms{display:block}.q{break-inside:avoid-page}}
-</style><!-- Corrected IGCSE Physics apps and legacy QR routes -->
-</head>
+.auto.ai{color:var(--acc);background:var(--soft)}.auto.kw{color:var(--mid);background:color-mix(in srgb,var(--mid) 14%,transparent)}.fbk{margin-top:6px;font-size:14px;border-left:3px solid var(--acc);padding:4px 10px;background:var(--soft);border-radius:0 6px 6px 0}
+</style></head>
 <body>
 <header><h1>Physics Question Bank</h1><a class="tab" href="#build">Build an exam</a><a class="tab" href="#mocks">Mock exams</a><a class="tab" href="#browse">Browse</a><a class="tab" href="#history">My reports</a><a class="tab" href="lessons.html">Lessons</a><span class="sp"></span><button id="theme">Dark</button></header>
 <main id="main"><p>Loading the bank…</p></main>
 <div id="bar"></div>
 <script>
 const LESSONS_URL='lessons.html';
-let D=null,LS={},EX=null,BR={les:0,src:'past',ms:false};
+let D=null,LS={},EX=null,BR={les:0,src:'past',st:{}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function sget(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -97,85 +96,118 @@ function newExam(title,refs,kind){EX={id:Date.now(),title,kind,refs,ans:{},aw:{}
 function lname(n){const l=D.lessons.find(x=>x.n===n);return l?l.title:'Lesson '+n}
 function srcTag(q,ref){return ref[0]==='p'?'<span class="tag">Past paper · '+esc(q.paper)+' '+esc(q.sess)+' Q'+esc(q.q)+'</span>':'<span class="tag new">New Edexcel-style · '+esc(q.id)+'</span>'+(q.bonus?'<span class="tag b">BONUS</span>':'')}
 function paras(lines){return lines.map(x=>'<p>'+x+'</p>').join('')}
-function msOpen(mode){return mode==='exam'?(EX.showMs||EX.marked):BR.ms}
-function awBox(ref,j,max){const v=EX.aw[ref]&&EX.aw[ref][j]!=null?EX.aw[ref][j]:'';const au=EX.auto&&EX.auto[ref]&&EX.auto[ref][j];
- return '<span class="aw"><span class="muted">Your marks:</span> <input type="number" min="0" max="'+max+'" step="1" data-j="'+j+'" value="'+v+'"> / '+max+(au?'<span class="auto '+(au==='ok'?'ok">✓ auto-marked correct':'no">✗ auto-marked')+'</span>':'')+'</span>'}
-function partInput(ref,j,p,a,mode){const id=ref+'|'+j;
- if(p.type==='m')return '<div class="opts" data-j="'+j+'">'+p.opts.map((o,k)=>'<button class="opt'+(a===k?' sel':'')+'" data-k="'+k+'">'+'ABCD'[k]+'&nbsp;&nbsp;'+o+'</button>').join('')+'</div>';
- if(p.type==='n')return '<div class="row"><span class="muted">Answer =</span><input type="text" class="na" data-j="'+j+'" inputmode="decimal" placeholder="e.g. 2.5×10^5 or 250 kPa" value="'+(a!=null?esc(a):'')+'"> <span>'+esc(p.unit&&p.unit!=='—'?p.unit:'')+'</span><span class="muted" style="font-size:13px">Show your working in your notebook or the box below.</span></div><textarea class="wk" data-j="'+j+'" placeholder="Working (optional)" style="min-height:44px">'+esc((mode==='exam'&&EX.wk&&EX.wk[ref]&&EX.wk[ref][j])||'')+'</textarea>';
- return '<textarea class="wa" data-j="'+j+'" placeholder="Write your answer here">'+(a!=null?esc(a):'')+'</textarea>'}
-function qBlock(ref,n,mode){const q=Q(ref),past=ref[0]==='p';const A=mode==='exam'?EX.ans[ref]:undefined;const showAw=mode==='exam'&&EX.marked;
- let h='<div class="q'+(msOpen(mode)?' msOn':'')+'" data-ref="'+ref+'"><div class="qhead"><span class="qn">'+n+'</span>'+srcTag(q,ref)+'<span class="tag">L'+q.les+' · '+esc(lname(q.les))+'</span><span class="sp"></span><span class="muted">'+q.marks+' mark'+(q.marks>1?'s':'')+'</span></div><div class="qbody">';
- if(past){h+='<div class="stem">'+paras(q.stem)+'</div>';
-  q.parts.forEach((p,j)=>{const r=q.ms[j],a=A?A[j]:undefined;
-   h+=(p.pre&&p.pre.length?'<div class="pre">'+paras(p.pre)+'</div>':'')+'<div class="part"><div class="pq"><span class="pl">('+esc(r[0])+')</span><span class="pt">'+p.q+'</span><span class="pm">('+r[1]+')</span></div><div class="pa">'+partInput(ref,j,p,a,mode)+'</div>';
-   h+='<div class="pms"><b>Mark scheme ('+r[1]+' mark'+(r[1]>1?'s':'')+'):</b> '+r[2]+(p.type==='n'?' <span class="muted">[Accepted answer: '+p.ans+(p.unit&&p.unit!=='—'?' '+esc(p.unit):'')+']</span>':'')+(showAw?'<div>'+awBox(ref,j,r[1])+'</div>':'')+'</div></div>'});
-  h+='<div class="pms" style="margin-left:0;border-color:var(--acc);background:var(--soft)"><span class="muted">Model mark scheme written in the Edexcel style (not the official Pearson scheme). (Total for question = '+q.marks+' marks)</span></div>'}
- else{h+='<div>'+q.q+'</div>';const a=A;
-  if(q.type==='mcq')h+='<div class="opts">'+q.options.map((o,k)=>'<button class="opt'+(a===k?' sel':'')+'" data-k="'+k+'">'+'ABCD'[k]+'&nbsp;&nbsp;'+o+'</button>').join('')+'</div>';
-  else if(q.type==='num')h+='<div class="row"><span class="muted">Answer =</span><input type="text" class="na" inputmode="decimal" placeholder="e.g. 2.5×10^5 or 250 kPa" value="'+(a!=null?esc(a):'')+'"> <span>'+esc(q.uu||'')+'</span></div>';
-  else h+='<textarea class="wa" placeholder="Write your answer here">'+(a!=null?esc(a):'')+'</textarea>';
-  h+='<div class="pms" style="margin-left:0"><b>Mark scheme</b> <span class="muted">(model answer in the Edexcel style)</span><table class="mst" style="width:100%;border-collapse:collapse">'+q.ms.map((r,j)=>'<tr><td style="width:40px;color:var(--mute);vertical-align:top;padding:4px">'+esc(r[0])+'</td><td style="width:44px;font-weight:600;color:var(--acc);vertical-align:top;padding:4px">'+r[1]+' m</td><td style="padding:4px">'+r[2]+(showAw?'<div>'+awBox(ref,j,r[1])+'</div>':'')+'</td></tr>').join('')+'</table>'+(q.type==='num'?'<div class="muted">Answer: '+q.answer+' '+esc(q.uu||'')+'</div>':'')+'</div>'}
- h+='</div><div class="qfoot"><button class="tms">'+(msOpen(mode)?'Hide':'Show')+' mark scheme</button>'+(showAw?'<span class="muted">Question score: </span><span class="score qs"></span>':'')+'</div></div>';return h}
-const SUPD={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
-const PFX={'':1,k:1e3,M:1e6,G:1e9,m:1e-3,'µ':1e-6,'μ':1e-6,u:1e-6,n:1e-9,c:1e-2};
-const TSEC={s:1,sec:1,second:1,seconds:1,min:60,mins:60,minute:60,minutes:60,h:3600,hr:3600,hrs:3600,hour:3600,hours:3600,day:86400,days:86400,year:31536000,years:31536000};
-function parseAns(raw){let s=String(raw==null?'':raw).trim();if(!s)return null;
- s=s.replace(/[−–—]/g,'-').replace(/\s*[×xX*·]\s*10\s*\^?\s*\(?\s*([-+]?\d+)\s*\)?/,'e$1')
-  .replace(/\s*[×xX*·]\s*10\s*([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/,(m,e)=>'e'+e.replace(/./g,c=>SUPD[c]));
- s=s.replace(/^([-+]?)\s*10\s*\^\s*([-+]?\d+)/,'$11e$2');
- s=s.replace(/(\d)[ \u00a0\u202f,](?=\d{3}(?!\d))/g,'$1').replace(/(\d),(\d)/,'$1.$2');
- const m=s.match(/^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)/);if(!m)return null;
- const num=m[1],v=parseFloat(num);if(isNaN(v))return null;
- const mant=num.replace(/^[-+]/,'').split(/[eE]/)[0];let dg=mant.replace('.','').replace(/^0+/,'');if(mant.indexOf('.')<0)dg=dg.replace(/0+$/,'');
- return {v,sf:Math.max(1,dg.length),rest:s.slice(m[0].length).trim()}}
-function unitFactor(rest,u){rest=(rest||'').replace(/\s+/g,'').replace(/\.$/,'');u=(u||'').replace(/\s+/g,'');
- if(!rest||!u||u==='—'||rest===u)return 1;const rl=rest.toLowerCase(),ul=u.toLowerCase();
- if(TSEC[rl]&&TSEC[ul])return TSEC[rl]/TSEC[ul];
- const pw=b=>{const m=b.match(/^[a-zA-Zµμ]+?([²³]|\^?[23])?$/);if(!m||b.indexOf('/')>=0)return 1;return m[1]?(/2|²/.test(m[1])?2:3):1};
- for(const p in PFX)for(const q in PFX){if(p===q)continue;if(rest.startsWith(p)&&u.startsWith(q)){const b1=rest.slice(p.length),b2=u.slice(q.length);if(b1&&b1===b2&&b1!=='in'&&b1!=='inute'){const n=pw(b1);return Math.pow(PFX[p]/PFX[q],n)}}}
- return 1}
-function numOK(a,ans,tol,unit){const P=parseAns(a);if(!P)return null;ans=+ans;let v=P.v*unitFactor(P.rest,unit);
- if(unit==='%'&&Math.abs(v)<=1&&Math.abs(ans)>1)v*=100;
- if(/\/s(²|\^?2)/.test(unit||'')||/deceleration/i.test(unit||'')){v=Math.abs(v);ans=Math.abs(ans)}
- const t=tol==null?0.02:+tol,d=Math.abs(v-ans);if(d<=Math.abs(ans)*t+1e-12)return true;
- if(P.sf>=2&&v!==0){const place=Math.pow(10,Math.floor(Math.log10(Math.abs(v)))-P.sf+1);if(d<=place*0.5000001&&d<=Math.abs(ans)*0.05)return true}
- return false}
-function autoMark(ref){const q=Q(ref);EX.auto=EX.auto||{};const au=EX.auto[ref]={};const aw=EX.aw[ref]=EX.aw[ref]||[];
- if(ref[0]==='p'){const A=EX.ans[ref]||{};q.parts.forEach((p,j)=>{const a=A[j],mk=q.ms[j][1];
-   if(p.type==='m'){if(a==null){aw[j]=0;return}au[j]=a===p.ans?'ok':'no';aw[j]=a===p.ans?mk:0}
-   else if(p.type==='n'){const ok=numOK(a,p.ans,p.tol,p.unit);if(ok===null){aw[j]=0;return}au[j]=ok?'ok':'no';if(ok)aw[j]=mk}
-   else if(a==null||String(a).trim()==='')aw[j]=0});return}
- const a=EX.ans[ref];if(a==null||a===''){q.ms.forEach((r,j)=>aw[j]=0);return}
- if(q.type==='mcq'){q.ms.forEach((r,j)=>{aw[j]=a===q.answer?r[1]:0;au[j]=a===q.answer?'ok':'no'})}
- if(q.type==='num'){const ok=numOK(a,q.answer,q.tol,q.uu);if(ok)q.ms.forEach((r,j)=>{aw[j]=r[1];au[j]='ok'});else au[0]='no'}}
-function qScore(ref){const q=Q(ref),aw=EX.aw[ref]||[];return q.ms.reduce((s,r,j)=>s+Math.min(r[1],Math.max(0,+aw[j]||0)),0)}
+function qState(ref,mode){if(mode==='exam')return {A:EX.ans[ref],W:(EX.wk&&EX.wk[ref])||{},aw:EX.aw[ref]||[],au:(EX.auto&&EX.auto[ref])||{},fb:(EX.fb&&EX.fb[ref])||{},done:!!EX.marked,edit:true};
+ const s=BR.st[ref];return s?{A:s.A,W:s.W||{},aw:s.R.aw,au:s.R.au,fb:s.R.fb,done:true,edit:true}:{A:undefined,W:{},aw:[],au:{},fb:{},done:false}}
+function awBox(j,max,S){const v=S.aw[j],review=S.au[j]==='review'||['ai','nm','kw'].includes(S.au[j]);
+ const opts=Array.from({length:max+1},(_,k)=>'<option value="'+k+'"'+(v===k?' selected':'')+'>'+k+(max===1?(k?' · Earned':' · Not earned'):'')+'</option>').join('');
+ const value=review&&S.edit?'<select aria-label="Marks earned for this point" data-mark="'+j+'" data-max="'+max+'"><option value=""'+(v==null?' selected':'')+'>Check this point</option>'+opts+'</select>':'<b>'+(+v||0)+'</b>';
+ return '<div class="aw"><span class="muted">Marks:</span> '+value+' / '+max+' '+auTag(S.au[j])+'</div>'+(S.fb[j]?'<div class="fbk">'+esc(S.fb[j])+'</div>':'')}
+function partInput(j,p,a,S){const ro=S.done?' disabled':'';
+ if(p.type==='m')return '<div class="opts" data-j="'+j+'">'+p.opts.map((o,k)=>'<button class="opt'+(a===k?' sel':'')+(S.done&&k===p.ans?' right':'')+(S.done&&a===k&&k!==p.ans?' wrong':'')+'" data-k="'+k+'"'+ro+'>'+'ABCD'[k]+'&nbsp;&nbsp;'+o+'</button>').join('')+'</div>';
+ if(p.type==='n')return '<div class="row"><span class="muted">Answer =</span><input type="text" class="na" data-j="'+j+'" inputmode="decimal" placeholder="e.g. 2.5×10^5 or 250 kPa" value="'+(a!=null?esc(a):'')+'"'+(S.done?' readonly':'')+'> <span>'+esc(p.unit&&p.unit!=='—'?p.unit:'')+'</span></div><textarea class="wk" data-j="'+j+'" placeholder="Working (show it: you can still get method marks)" style="min-height:44px"'+(S.done?' readonly':'')+'>'+esc(S.W[j]||'')+'</textarea>';
+ return '<textarea class="wa" data-j="'+j+'" placeholder="Write your answer here"'+(S.done?' readonly':'')+'>'+(a!=null?esc(a):'')+'</textarea>'}
+function qBlock(ref,n,mode){const q=Q(ref),past=ref[0]==='p',S=qState(ref,mode);
+ let h='<div class="q'+(S.done?' msOn':'')+'" data-ref="'+ref+'"><div class="qhead"><span class="qn">'+n+'</span>'+srcTag(q,ref)+'<span class="tag">L'+q.les+' · '+esc(lname(q.les))+'</span><span class="sp"></span><span class="muted">'+q.marks+' mark'+(q.marks>1?'s':'')+'</span></div><div class="qbody">';
+ if(past){h+='<div class="stem">'+paras(q.stem)+'</div>';const A=S.A||{};
+  q.parts.forEach((p,j)=>{const r=q.ms[j];
+   h+=(p.pre&&p.pre.length?'<div class="pre">'+paras(p.pre)+'</div>':'')+'<div class="part"><div class="pq"><span class="pl">('+esc(r[0])+')</span><span class="pt">'+p.q+'</span><span class="pm">('+r[1]+')</span></div><div class="pa">'+partInput(j,p,A[j],S)+'</div>';
+   if(S.done)h+='<div class="pms"><b>Mark scheme ('+r[1]+' mark'+(r[1]>1?'s':'')+'):</b> '+r[2]+(p.type==='n'?' <span class="muted">[Answer: '+p.ans+(p.unit&&p.unit!=='—'?' '+esc(p.unit):'')+']</span>':'')+awBox(j,r[1],S)+'</div>';
+   h+='</div>'});
+  if(S.done)h+='<div class="pms" style="margin-left:0;border-color:var(--acc);background:var(--soft)"><span class="muted">Model mark scheme written in the Edexcel style (not the official Pearson scheme). (Total for question = '+q.marks+' marks)</span></div>'}
+ else{h+='<div>'+q.q+'</div>';const a=S.A;
+  if(q.type==='mcq')h+='<div class="opts">'+q.options.map((o,k)=>'<button class="opt'+(a===k?' sel':'')+(S.done&&k===q.answer?' right':'')+(S.done&&a===k&&k!==q.answer?' wrong':'')+'" data-k="'+k+'"'+(S.done?' disabled':'')+'>'+'ABCD'[k]+'&nbsp;&nbsp;'+o+'</button>').join('')+'</div>';
+  else if(q.type==='num')h+='<div class="row"><span class="muted">Answer =</span><input type="text" class="na" inputmode="decimal" placeholder="e.g. 2.5×10^5 or 250 kPa" value="'+(a!=null?esc(a):'')+'"'+(S.done?' readonly':'')+'> <span>'+esc(q.uu||'')+'</span></div>';
+  else h+='<textarea class="wa" placeholder="Write your answer here"'+(S.done?' readonly':'')+'>'+(a!=null?esc(a):'')+'</textarea>';
+  if(q.type==='num'&&q.marks>1)h+='<textarea class="wk" data-j="0" placeholder="Show your working for method marks" style="min-height:44px"'+(S.done?' readonly':'')+'>'+esc(S.W[0]||'')+'</textarea>';
+  if(S.done)h+='<div class="pms" style="margin-left:0"><b>Mark scheme</b> <span class="muted">(model answer in the Edexcel style)</span><table class="mst" style="width:100%;border-collapse:collapse">'+q.ms.map((r,j)=>'<tr><td style="width:40px;color:var(--mute);vertical-align:top;padding:4px">'+esc(r[0])+'</td><td style="width:44px;font-weight:600;color:var(--acc);vertical-align:top;padding:4px">'+r[1]+' m</td><td style="padding:4px">'+r[2]+awBox(j,r[1],Object.assign({},S,{fb:{}}))+'</td></tr>').join('')+'</table>'+(q.type==='num'?'<div class="muted">Answer: '+q.answer+' '+esc(q.uu||'')+'</div>':'')+(S.fb[0]?'<div class="fbk">'+esc(S.fb[0])+'</div>':'')+'</div>'}
+ h+='</div><div class="qfoot">'+(S.done?'<button class="tms">Hide mark scheme</button><span class="muted">Question score: </span><span class="score qs">'+qScoreS(q,S.aw)+' / '+q.marks+'</span>':(mode==='browse'?'<button class="pri sub">Submit answer</button><span class="muted sst">Submit to check objective answers and see the model mark scheme.</span>':'<span class="muted">The mark scheme appears after you press “Mark my exam”.</span>'))+'</div></div>';return h}
+function qScoreS(q,aw){return q.ms.reduce((s,r,j)=>s+Math.min(r[1],Math.max(0,+(aw||[])[j]||0)),0)}
+function qScore(ref){return qScoreS(Q(ref),EX.aw[ref])}
+const DIGITS='٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹';
+const SUPEXP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+const MULT={G:1e9,M:1e6,k:1e3,c:1e-2,m:1e-3,µ:1e-6,u:1e-6,n:1e-9,p:1e-12};
+const BASES={m:['length',1],g:['mass',.001],s:['time',1],Pa:['pressure',1],J:['energy',1],N:['force',1],W:['power',1],V:['voltage',1],A:['current',1],Ω:['resistance',1],Hz:['frequency',1],Bq:['activity',1],C:['charge',1],K:['kelvin',1]};
+const NAMED={second:'s',seconds:'s',sec:'s',minute:['time',60],minutes:['time',60],min:['time',60],hour:['time',3600],hours:['time',3600],h:['time',3600],hr:['time',3600],day:['time',86400],days:['time',86400],year:['time',31536000],years:['time',31536000],ohm:'Ω',ohms:'Ω',degree:'°',degrees:'°','°':['angle',1],'°C':['celsius',1],'%':['percentage',1]};
+function unitName(s){return String(s||'').trim().replace(/[−–]/g,'-').replace(/μ/g,'µ').replace(/[²³]/g,c=>'^'+SUPEXP[c]).replace(/\b(ohms?)\b/gi,'Ω').replace(/\s*\/\s*/g,'/').replace(/\s*([·⋅])\s*/g,' ').replace(/\s+/g,' ')}
+function unitAtom(s){
+ const m=/^(.+?)(?:\^?([23]))?$/.exec(s);if(!m)return null;let name=m[1],power=+(m[2]||1),v=Object.hasOwn(NAMED,name)?NAMED[name]:null;
+ if(typeof v==='string')name=v,v=null;
+ if(!v&&Object.hasOwn(BASES,name))v=BASES[name];
+ if(!v&&Object.hasOwn(MULT,name[0])&&Object.hasOwn(BASES,name.slice(1))&&name.slice(1)!=='K'){const b=BASES[name.slice(1)];v=[b[0],b[1]*MULT[name[0]]]}
+ return v?[v[0],v[1]**power,power]:null;
+}
+function unitSpec(s){const ds={},p=s.split('/');if(p.length>2)return null;let scale=1;for(let i=0;i<p.length;i++){const sign=i?-1:1;for(const a of p[i].split(' ')){const t=unitAtom(a);if(!t)return null;ds[t[0]]=(ds[t[0]]||0)+sign*t[2];scale*=t[1]**sign}}
+ return [Object.keys(ds).filter(k=>ds[k]).sort().map(k=>k+':'+ds[k]).join(';'),scale];}
+function compareNumber(raw,answer,tolerance,expectedUnit){
+ let s=String(raw??'').trim();if(!s)return {status:'blank'};
+ s=s.replace(/[٠-٩۰-۹]/g,c=>String(DIGITS.indexOf(c)%10)).replace(/٫/g,'.').replace(/٬/g,',').replace(/٪/g,'%').replace(/[−–—]/g,'-')
+ .replace(/\s*[×xX*·]\s*10\s*([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/,(m,e)=>'e'+[...e].map(c=>SUPEXP[c]).join(''))
+ .replace(/\s*[×xX*·]\s*10\s*\^\s*\(?\s*([-+]?\d+)\s*\)?/,'e$1')
+ .replace(/^(\+|-)?\s*10\s*\^\s*([-+]?\d+)/,(_,sg,e)=>(sg||'')+'1e'+e);
+ s=s.replace(/^([+-]?\d{1,3}(?:[ ,\u00a0\u202f]\d{3})+)(?!\d)/,a=>a.replace(/[ ,\u00a0\u202f]/g,'')).replace(/^(\+|-)?(\d+),(\d+)(?![\d,])/,(_,sg,a,b)=>(sg||'')+a+'.'+b);
+ const m=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)(.*)$/.exec(s);
+ if(!m||!Number.isFinite(+m[1]))return {status:'format'};
+ let v=+m[1],u=unitName(expectedUnit),r=unitName(m[2]);
+ if(r&&r!==u){const a=unitSpec(r),b=unitSpec(u);if(!a||!b||a[0]!==b[0])return {status:'unit'};v*=a[1]/b[1];}
+ const key=+answer,tol=tolerance==null?0:+tolerance;
+ if(!Number.isFinite(key)||!Number.isFinite(tol)||tol<0)return {status:'review'};
+ return {status:Math.abs(v-key)<=Math.abs(key)*tol+Number.EPSILON*8*Math.max(1,Math.abs(key))?'ok':'no'};
+}
+const numberFeedback={ok:'The numerical answer matches the key.',no:'The numerical answer does not match the key. Check the sign and value.',unit:'The unit entered does not match the unit shown. Check the unit and any conversion.',format:'Enter one number in decimal or scientific notation, with an optional unit.',blank:'No numerical answer entered.',review:'Check this against the numerical mark scheme.'};
+
+// Mark only what the supplied answer keys establish. Model-scheme points requiring judgement are self-checked.
+const AUL={ok:['ok','✓ automatically checked'],no:['no','✗ automatically checked'],blank:['no','no answer'],review:['kw','Check against the mark scheme'],ai:['kw','Older unverified score'],nm:['kw','Older unverified score'],kw:['kw','Older unverified score']};
+function auTag(au){const t=AUL[au];return t?'<span class="auto '+t[0]+'">'+t[1]+'</span>':''}
+function markQ(ref,A,W){const q=Q(ref),R={aw:[],au:[],fb:[]};const blank=v=>v==null||String(v).trim()==='';
+ const fill=(j,mode,mark,fb='')=>{R.aw[j]=mark;R.au[j]=mode;R.fb[j]=fb};
+ const choice=(j,a,key,max)=>fill(j,blank(a)?'blank':a===key?'ok':'no',a===key?max:0);
+ const written=(j,a)=>blank(a)?fill(j,'blank',0):fill(j,'review',null,'Award only points your answer actually earns. Accept equivalent wording; a repeated point counts once. Compare drawings or tables with the scheme.');
+ const number=(j,a,w,ans,tol,u,max,requiresReview)=>{const {status}=compareNumber(a,ans,tol,u);const fb=numberFeedback[status];
+  if(status==='blank'&&blank(w))fill(j,'blank',0);
+  else if(requiresReview||status==='review'||status==='format')fill(j,'review',null,fb+' Check any method, units or interpretation separately against the scheme.');
+  else fill(j,status==='ok'?'ok':'no',status==='ok'?max:0,fb);};
+ if(ref[0]==='p'){A=A||{};W=W||{};q.parts.forEach((p,j)=>{const max=q.ms[j][1];if(p.type==='m')choice(j,A[j],p.ans,max);else if(p.type==='n')number(j,A[j],W[j],p.ans,p.tol,p.unit,max,max>1);else written(j,A[j]);});}
+ else if(q.type==='mcq')q.ms.forEach((r,j)=>choice(j,A,q.answer,r[1]));
+ else if(q.type==='num')q.ms.forEach((r,j)=>number(j,A,W&&W[0],q.answer,q.tol,q.uu,r[1],q.marks>1));
+ else q.ms.forEach((r,j)=>written(j,A));
+ return R;
+}
+function unreviewed(ex){return ex.refs.reduce((n,ref)=>n+Q(ref).ms.filter((r,j)=>ex.auto?.[ref]?.[j]==='review'&&ex.aw?.[ref]?.[j]==null).length,0)}
+function missedRefs(ex){return [...new Set(ex.refs.filter(ref=>qScoreS(Q(ref),ex.aw[ref])<Q(ref).marks))]}
+function retryMisses(refs){const valid=[...new Set(refs||[])].filter(ref=>Q(ref));if(!valid.length)return;if(EX&&!EX.done&&!confirm('Start a new retest and replace the current unfinished attempt?'))return; newExam('Retest: my mistakes',valid,'retest')}
+
 function examView(){if(!EX){location.hash='#build';return}
  let tot=EX.refs.reduce((s,r)=>s+Q(r).marks,0);
- let h='<div class="kick">'+(EX.kind==='mock'?'Mock exam':'Practice exam')+'</div><h2>'+esc(EX.title)+'</h2><p class="muted">'+EX.refs.length+' questions · '+tot+' marks · suggested time '+Math.round(tot*100/90)+' minutes (Edexcel pace: about 1 minute per mark). '+(EX.marked?'Multiple-choice and number answers are already marked. For each written part, compare your answer with the mark scheme and type your marks, then press <b>Finish and see report</b>. If your final number was wrong, you can still give yourself method marks.':'Answer every part in the boxes, then press <b>Mark my exam</b>. Multiple-choice and number answers are marked automatically. For written answers, compare with the mark scheme and give yourself marks.')+'</p>';
+ let h='<div class="kick">'+(EX.kind==='mock'?'Mock exam':EX.kind==='retest'?'Retest · امتحن في أخطائي':'Practice exam')+'</div><h2>'+esc(EX.title)+'</h2><p class="muted">'+EX.refs.length+' questions · '+tot+' marks · suggested time '+Math.round(tot*100/90)+' minutes (Edexcel pace: about 1 minute per mark). '+(EX.marked?'Multiple choice and single-mark numerical answers are checked automatically. Compare your written answers, diagrams and multi-mark working with the model mark scheme and enter the marks you earned. Then press <b>Finish and see report</b>.':'Answer every part, then press <b>Mark my exam</b>. You will see the mark schemes after submitting. Show your working so you can check method marks.')+'</p>';
  h+=EX.refs.map((r,i)=>qBlock(r,i+1,'exam')).join('');
  $('#main').innerHTML=h;
- $('#bar').innerHTML='<div class="sticky">'+(EX.marked?'<span>Score: <span class="score" id="tot"></span> / '+tot+'</span><span class="sp"></span><button class="pri" id="fin">Finish and see report</button>':'<button id="tall">'+(EX.showMs?'Hide':'Show')+' all mark schemes</button><span class="sp"></span><button class="pri" id="mark">Mark my exam</button>')+'</div>';
+ $('#bar').innerHTML='<div class="sticky">'+(EX.marked?'<span>Score: <span class="score" id="tot"></span> / '+tot+'</span><span id="pending" role="status" class="muted"></span><span class="sp"></span><button class="pri" id="fin">Finish and see report</button>':'<span class="muted" id="mprog"></span><span class="sp"></span><button class="pri" id="mark">Mark my exam</button>')+'</div>';
  bindQ('exam');
- if(EX.marked){upd();$('#fin').onclick=finish}else{$('#mark').onclick=()=>{EX.refs.forEach(autoMark);EX.marked=true;sset('qb-cur',EX);examView();scrollTo(0,0)};$('#tall').onclick=()=>{EX.showMs=!EX.showMs;sset('qb-cur',EX);examView()}}}
-function upd(){let s=0;document.querySelectorAll('.q').forEach(el=>{const r=el.dataset.ref,v=qScore(r);s+=v;const e=el.querySelector('.qs');if(e)e.textContent=v+' / '+Q(r).marks});const t=$('#tot');if(t)t.textContent=s}
+ if(EX.marked){upd();$('#fin').onclick=finish}else{$('#mark').onclick=async()=>{const b=$('#mark');b.disabled=true;EX.auto={};EX.fb={};let k=0;
+   for(const ref of EX.refs){$('#mprog').textContent='Marking question '+(++k)+' of '+EX.refs.length+'…';const R=await markQ(ref,EX.ans[ref],EX.wk&&EX.wk[ref]);EX.aw[ref]=R.aw;EX.auto[ref]=R.au;EX.fb[ref]=R.fb}
+   EX.marked=true;sset('qb-cur',EX);examView();scrollTo(0,0)}}}
+function upd(){let s=0;document.querySelectorAll('.q').forEach(el=>{const r=el.dataset.ref,v=qScore(r);s+=v;const e=el.querySelector('.qs');if(e)e.textContent=v+' / '+Q(r).marks});const t=$('#tot');if(t)t.textContent=s;const n=unreviewed(EX);const p=$('#pending'),f=$('#fin');if(p)p.textContent=n?(n+' mark-scheme '+(n===1?'item needs':'items need')+' review'):'';if(f)f.disabled=!!n}
 function setAns(ref,j,v){if(j==null||j===''){EX.ans[ref]=v}else{const o=EX.ans[ref]=(EX.ans[ref]&&typeof EX.ans[ref]==='object')?EX.ans[ref]:{};o[j]=v}sset('qb-cur',EX)}
-function bindQ(mode){document.querySelectorAll('.q').forEach(el=>{const ref=el.dataset.ref,q=Q(ref),past=ref[0]==='p';
- const t=el.querySelector('.tms');t.onclick=()=>{const on=el.classList.toggle('msOn');t.textContent=(on?'Hide':'Show')+' mark scheme'};
- const partOf=b=>{const o=b.closest('.opts');return o&&o.dataset.j!=null?+o.dataset.j:null};
- const correct=b=>past?q.parts[partOf(b)].ans:q.answer;
- if(mode==='exam'&&!EX.marked){el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{setAns(ref,partOf(b),+b.dataset.k);b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b))});
-  el.querySelectorAll('.na,.wa').forEach(na=>na.oninput=()=>setAns(ref,na.dataset.j==null?null:+na.dataset.j,na.value));
-  el.querySelectorAll('.wk').forEach(w=>w.oninput=()=>{EX.wk=EX.wk||{};(EX.wk[ref]=EX.wk[ref]||{})[w.dataset.j]=w.value;sset('qb-cur',EX)})}
- if(mode==='exam'&&EX.marked){el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.k,j=partOf(b),a=past?(EX.ans[ref]||{})[j]:EX.ans[ref];if(k===correct(b))b.classList.add('right');else if(k===a)b.classList.add('wrong');b.disabled=true});el.querySelectorAll('textarea,input.na').forEach(x=>x.readOnly=true)}
- if(mode==='browse'){el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,c=correct(b);b.parentNode.querySelectorAll('.opt').forEach(x=>{x.classList.remove('right','wrong');if(+x.dataset.k===c)x.classList.add('right')});if(k!==c)b.classList.add('wrong')});
-  el.querySelectorAll('input.na').forEach(na=>{const chk=document.createElement('button');chk.textContent='Check';chk.style.marginLeft='6px';const out=document.createElement('span');out.style.marginLeft='6px';na.after(chk,out);
-   chk.onclick=()=>{const j=na.dataset.j;const p=past?q.parts[+j]:{ans:q.answer,tol:q.tol,unit:q.uu};const ok=numOK(na.value,p.ans,p.tol,p.unit);out.className='auto '+(ok?'ok':'no');out.textContent=ok===null?'Type a number first':ok?'✓ Correct':'✗ Not quite. Check the mark scheme.'}})}
- el.querySelectorAll('.aw input').forEach(inp=>inp.oninput=()=>{const j=+inp.dataset.j;(EX.aw[ref]=EX.aw[ref]||[])[j]=Math.min(+inp.max,Math.max(0,parseInt(inp.value)||0));sset('qb-cur',EX);upd()})})}
-function finish(){const per={},sk={};let s=0,t=0;
+function readDom(el,past){let A=past?{}:undefined;const W={};
+ el.querySelectorAll('.opts').forEach(o=>{const s=o.querySelector('.opt.sel');if(!s)return;if(past)A[+o.dataset.j]=+s.dataset.k;else A=+s.dataset.k});
+ el.querySelectorAll('.na,.wa').forEach(x=>{if(past)A[+x.dataset.j]=x.value;else A=x.value});
+ el.querySelectorAll('.wk').forEach(x=>W[+x.dataset.j]=x.value);return {A,W}}
+function bindQ(mode){document.querySelectorAll('.q').forEach(el=>{const ref=el.dataset.ref,past=ref[0]==='p',S=qState(ref,mode);
+ const t=el.querySelector('.tms');if(t)t.onclick=()=>{const on=el.classList.toggle('msOn');t.textContent=(on?'Hide':'Show')+' mark scheme'};
+ if(!S.done){el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));if(mode==='exam'){const o=b.closest('.opts');setAns(ref,past?+o.dataset.j:null,+b.dataset.k)}});
+  if(mode==='exam'){el.querySelectorAll('.na,.wa').forEach(na=>na.oninput=()=>setAns(ref,na.dataset.j==null?null:+na.dataset.j,na.value));
+   el.querySelectorAll('.wk').forEach(w=>w.oninput=()=>{EX.wk=EX.wk||{};(EX.wk[ref]=EX.wk[ref]||{})[w.dataset.j]=w.value;sset('qb-cur',EX)})}
+  const sb=el.querySelector('.sub');if(sb)sb.onclick=async()=>{const {A,W}=readDom(el,past);sb.disabled=true;el.querySelector('.sst').textContent='Marking…';
+   const R=await markQ(ref,A,W);BR.st[ref]={A,W,R};const n=el.querySelector('.qn').textContent;const tmp=document.createElement('div');tmp.innerHTML=qBlock(ref,n,'browse');const ne=tmp.firstChild;el.replaceWith(ne);bindQ1(ne,mode)}}
+ if(S.done)bindManual(el,mode)})}
+function bindManual(el,mode){const ref=el.dataset.ref;el.querySelectorAll('select[data-mark]').forEach(inp=>inp.onchange=()=>{const j=+inp.dataset.mark,v=inp.value===''?null:Math.min(+inp.dataset.max,Math.max(0,+inp.value));
+ if(mode==='exam'){(EX.aw[ref]=EX.aw[ref]||[])[j]=v;sset('qb-cur',EX);upd()}
+ else if(BR.st[ref]){BR.st[ref].R.aw[j]=v;el.querySelector('.qs').textContent=qScoreS(Q(ref),BR.st[ref].R.aw)+' / '+Q(ref).marks}})}
+function bindQ1(el,mode){const t=el.querySelector('.tms');if(t)t.onclick=()=>{const on=el.classList.toggle('msOn');t.textContent=(on?'Hide':'Show')+' mark scheme'};bindManual(el,mode)}
+function finish(){if(unreviewed(EX))return;const per={},sk={};let s=0,t=0;
  for(const ref of EX.refs){const q=Q(ref),aw=EX.aw[ref]||[];
   q.ms.forEach((r,j)=>{const g=Math.min(r[1],+aw[j]||0);s+=g;t+=r[1];const L=(per[q.les]=per[q.les]||[0,0]);L[0]+=g;L[1]+=r[1];const pp=ref[0]==='p'?q.parts[j]:null;const k=pp?(pp.type==='m'?'Multiple choice':skill(pp.q+' '+r[2])):skill(r[2],q);const S=(sk[k]=sk[k]||[0,0]);S[0]+=g;S[1]+=r[1]})}
- const rep={id:EX.id,title:EX.title,date:new Date().toISOString(),s,t,per,sk};const H=sget('qb-hist',[]);H.unshift(rep);sset('qb-hist',H.slice(0,40));EX.done=true;sset('qb-cur',EX);location.hash='#report-'+EX.id}
+ const rep={id:EX.id,title:EX.title,date:new Date().toISOString(),s,t,per,sk,missed:missedRefs(EX)};const H=sget('qb-hist',[]).filter(x=>x.id!==rep.id);H.unshift(rep);sset('qb-hist',H.slice(0,40));EX.done=true;sset('qb-cur',EX);location.hash='#report-'+EX.id}
 function pcls(p){return p>=70?'g':p>=50?'m':'r'}
 function col(p){return p>=70?'var(--ok)':p>=50?'var(--mid)':'var(--bad)'}
 function grade(p){return p>=80?'9':p>=72?'8':p>=64?'7':p>=56?'6':p>=48?'5':p>=40?'4':p>=30?'3':'U–2'}
@@ -192,8 +224,11 @@ function reportView(id){const H=sget('qb-hist',[]);const r=H.find(x=>String(x.id
  if(!weak.length&&!wsk.length)h+='<p>Strong result. Next time try a mock exam or add more lessons to the exam.</p>';
  if(weak.length)h+='<p><b>Revise these lessons first</b> (below 60%):</p><ul>'+weak.map(x=>'<li>Lesson '+x[0]+': '+esc(lname(x[0]))+'. Re-read the keywords and traps in the <a href="'+LESSONS_URL+'" target="_blank" rel="noopener">lessons file</a>, then build a new exam on this lesson only.</li>').join('')+'</ul>';
  if(wsk.length)h+='<p><b>Skills to work on:</b></p><ul>'+wsk.map(x=>'<li><b>'+esc(x[0])+'</b>: '+(tipsSk[x[0]]||'')+'</li>').join('')+'</ul>';
- h+='<div class="row">'+(weak.length?'<button class="pri" id="retry">New exam on my weak lessons</button>':'')+'<a class="btn" href="#exam">Back to the marked exam</a><a class="btn" href="#history">All reports</a></div></div>';
- $('#main').innerHTML=h;const b=$('#retry');if(b)b.onclick=()=>{const ls=weak.map(x=>x[0]);newExam('Weak lessons: '+ls.map(l=>'L'+l).join(', '),pick(ls,'both',Math.min(60,ls.length*15+10),Date.now()&0xffffffff),'practice')}}
+ const misses=(r.missed||[]).filter(ref=>Q(ref));
+ if(misses.length)h+='<p><button class="pri" id="retry-misses">Retest my mistakes · امتحن في أخطائي ('+misses.length+')</button></p><p class="muted">Retry the questions where you lost marks, including any unanswered questions. A multipart question keeps its original context.</p>';
+ else if(Array.isArray(r.missed))h+='<p class="muted">No missed questions in this attempt.</p>';
+ h+='<div class="row">'+(weak.length?'<button class="pri" id="retry">New exam on my weak lessons</button>':'')+(EX&&String(EX.id)===id?'<a class="btn" href="#exam">Back to the marked exam</a>':'')+'<a class="btn" href="#history">All reports</a></div></div>';
+ $('#main').innerHTML=h;const rm=$('#retry-misses');if(rm)rm.onclick=()=>retryMisses(misses);const b=$('#retry');if(b)b.onclick=()=>{const ls=weak.map(x=>x[0]);newExam('Weak lessons: '+ls.map(l=>'L'+l).join(', '),pick(ls,'both',Math.min(60,ls.length*15+10),Date.now()&0xffffffff),'practice')}}
 function buildView(limit=18,checkpoint=0){const storeKey=checkpoint?'qb-checkpoint-'+checkpoint:'qb-build';const st=sget(storeKey,{les:[],src:'both',marks:40});
  let h='<div class="kick">Random cumulative exam · امتحان تراكمي عشوائي</div><h2>Build an exam</h2><p class="muted">Choose the lessons you finished. Each exam is drawn at random from '+D.past.length+' past-paper questions (4PH1 Paper 1P/1PR, 2019–2024) and '+D.new.length+' new questions written in the same Edexcel style. The same past-paper question never appears twice in one exam.</p>';
  if(checkpoint)h='<div class="kick">Checkpoint '+checkpoint+' · Cumulative practice</div><h2>Build a mock on lessons 1–'+limit+'</h2><p class="muted">Choose the lessons you have finished. <a href="checkpoint-'+checkpoint+'.html">Back to cumulative solutions</a>.</p>';
@@ -216,15 +251,15 @@ function mockRefs(i){const [t,u,seed]=MOCKS[i];const ls=D.lessons.filter(l=>l.un
  return past.concat(nw).sort((a,b)=>Q(a).les-Q(b).les||(a[0]===b[0]?0:a[0]==='p'?-1:1))}
 const MOCK_NEW_A={};
 function mocksView(){let h='<div class="kick">Mock exams · امتحانات تجريبية</div><h2>Full mock exams</h2><p class="muted">Each mock is a full paper of about 90 marks (1 h 40 min), like the real modular papers. About three quarters of the marks come from past-paper questions and the rest from new Edexcel-style questions. Mock A and Mock B of the same unit share no questions. Every question has a mark scheme, and you get a weakness report after marking.</p><div class="mgrid">';
- MOCKS.forEach((m,i)=>{const refs=mockRefs(i),t=refs.reduce((s,r)=>s+Q(r).marks,0),np=refs.filter(r=>r[0]==='p').length;h+='<div class="mock"><b>'+m[0]+'</b><p class="muted">Paper 4WPH'+m[1]+'/1P style<br>'+refs.length+' questions · '+t+' marks<br>'+np+' past-paper, '+(refs.length-np)+' new</p><button class="pri" data-i="'+i+'">Start</button> <button data-p="'+i+'">Questions + mark scheme</button></div>'});
+ MOCKS.forEach((m,i)=>{const refs=mockRefs(i),t=refs.reduce((s,r)=>s+Q(r).marks,0),np=refs.filter(r=>r[0]==='p').length;h+='<div class="mock"><b>'+m[0]+'</b><p class="muted">Paper 4WPH'+m[1]+'/1P style<br>'+refs.length+' questions · '+t+' marks<br>'+np+' past-paper, '+(refs.length-np)+' new</p><button class="pri" data-i="'+i+'">Start</button> <button data-p="'+i+'">Practise question by question</button></div>'});
  h+='</div>';$('#main').innerHTML=h;
  document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;newExam(MOCKS[i][0],mockRefs(i),'mock')});
- document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;BR.ms=true;listView(MOCKS[i][0]+' (with mark scheme)',mockRefs(i))})}
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;listView(MOCKS[i][0]+' (practice: submit each question to see its mark scheme)',mockRefs(i))})}
 function listView(title,refs){$('#main').innerHTML='<h2>'+esc(title)+'</h2><p class="muted">'+refs.length+' questions · '+refs.reduce((s,r)=>s+Q(r).marks,0)+' marks</p>'+refs.map((r,i)=>qBlock(r,i+1,'browse')).join('');bindQ('browse');scrollTo(0,0)}
-function browseView(){let h='<div class="kick">Browse · تصفح البنك</div><h2>Browse the bank</h2><div class="card"><div class="row"><select id="bl"><option value="0">Choose a lesson…</option>'+D.lessons.filter(l=>l.unit).map(l=>'<option value="'+l.n+'"'+(BR.les===l.n?' selected':'')+'>'+l.n+'. '+esc(l.title)+'</option>').join('')+'</select><div class="seg" id="bs">'+[['past','Past papers'],['new','New questions']].map(([v,t])=>'<button data-v="'+v+'" class="'+(BR.src===v?'on':'')+'">'+t+'</button>').join('')+'</div><label class="chk"><input type="checkbox" id="bm"'+(BR.ms?' checked':'')+'> Show mark schemes</label></div></div><div id="bres"></div>';
+function browseView(){let h='<div class="kick">Browse · تصفح البنك</div><h2>Browse the bank</h2><div class="card"><div class="row"><select id="bl"><option value="0">Choose a lesson…</option>'+D.lessons.filter(l=>l.unit).map(l=>'<option value="'+l.n+'"'+(BR.les===l.n?' selected':'')+'>'+l.n+'. '+esc(l.title)+'</option>').join('')+'</select><div class="seg" id="bs">'+[['past','Past papers'],['new','New questions']].map(([v,t])=>'<button data-v="'+v+'" class="'+(BR.src===v?'on':'')+'">'+t+'</button>').join('')+'</div><span class="muted">Submit to check objective answers and see the model mark scheme.</span></div></div><div id="bres"></div>';
  $('#main').innerHTML=h;const draw=()=>{if(!BR.les){$('#bres').innerHTML='<p class="muted">Pick a lesson to see its questions.</p>';return}
   const refs=pool([BR.les],BR.src);$('#bres').innerHTML='<p class="muted">'+refs.length+' questions</p>'+refs.map((r,i)=>qBlock(r,i+1,'browse')).join('');bindQ('browse')};
- $('#bl').onchange=e=>{BR.les=+e.target.value;draw()};$('#bm').onchange=e=>{BR.ms=e.target.checked;draw()};
+ $('#bl').onchange=e=>{BR.les=+e.target.value;draw()};
  document.querySelectorAll('#bs button').forEach(b=>b.onclick=()=>{BR.src=b.dataset.v;document.querySelectorAll('#bs button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw()}
 function historyView(){const H=sget('qb-hist',[]);let h='<div class="kick">My reports</div><h2>Past attempts</h2>';
  if(!H.length)h+='<p class="muted">No marked exams yet. Build an exam, mark it, and your report will appear here.</p>';
@@ -237,6 +272,6 @@ function route(){const h=(location.hash||'#build').slice(1);$('#bar').innerHTML=
  EX=sget('qb-cur',null);
  const cp=/^set-([1-6])$/.exec(h),browse=/^browse-(1[0-8]|[1-9])$/.exec(h);
  if(h==='exam')examView();else if(h.startsWith('report-'))reportView(h.slice(7));else if(h==='mocks')mocksView();else if(h==='browse'||browse){if(browse)BR.les=+browse[1];browseView()}else if(h==='history')historyView();else if(cp)buildView(+cp[1]*3,+cp[1]);else buildView();
- if(h!=='exam')scrollTo(0,0);try{window.claude&&claude.hot&&claude.hot.snapshot&&claude.hot.snapshot({view:h})}catch(e){}}
+ if(h!=='exam')scrollTo(0,0);}
 fetch('bank.json').then(r=>r.json()).then(d=>{D=d;D.newById={};D.new.forEach(q=>D.newById[q.id]=q);D.pastById={};D.past.forEach(q=>D.pastById[q.i]=q);EX=sget('qb-cur',null);if(EX&&EX.refs&&!EX.refs.every(r=>Q(r))){sset('qb-cur',null)}addEventListener('hashchange',route);route()}).catch(()=>{$('#main').innerHTML='<p>Could not load the question bank. Reload the page.</p>'});
 </script></body></html>

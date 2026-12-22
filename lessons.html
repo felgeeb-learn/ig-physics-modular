@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Edexcel IGCSE Physics (Modular) – Lessons and Practice</title>
-<meta name="claude:search" content="Edexcel International GCSE Physics modular 4XPH1 lessons, Unit 1 and Unit 2, keywords, exam technique, tips, worked examples, practice and bonus questions with mark schemes, English with Arabic">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -67,15 +66,15 @@ a{color:var(--acc)}
 .lc:hover{border-color:var(--acc)}.lc b{display:block}.lc small{color:var(--mute)}
 .menu{display:none}
 @media(max-width:820px){.wrap{grid-template-columns:1fr}nav{display:none;position:fixed;top:54px;left:0;right:0;bottom:0;height:auto;background:var(--panel);z-index:6}nav.open{display:block}.menu{display:inline-block}}
-@media print{header,nav,.pager,button{display:none!important}.wrap{display:block}.ms{display:block}}
+@media print{header,nav,.pager,button{display:none!important}.wrap{display:block}}
+.fbk{margin-top:6px;font-size:14px;border-left:3px solid var(--acc);padding:4px 10px;background:var(--soft);border-radius:0 6px 6px 0}.lact{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.opt:disabled{cursor:default;opacity:1}
 </style>
-<!-- Corrected IGCSE Physics apps and legacy QR routes -->
 </head>
 <body>
-<header><button class="menu" id="menu">Lessons</button><h1>IGCSE Physics (Modular) <small>· Lessons &amp; practice</small></h1><span class="sp"></span><button id="msall">Show all mark schemes</button><button id="theme">Dark</button></header>
+<header><button class="menu" id="menu">Lessons</button><h1>IGCSE Physics (Modular) <small>· Lessons &amp; practice</small></h1><span class="sp"></span><button id="theme">Dark</button></header>
 <div class="wrap"><nav id="nav"></nav><main id="main"><p>Loading…</p></main></div>
 <script>
-let L=[],showAll=false;
+let L=[];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -83,11 +82,10 @@ function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textCo
 setTheme(store('les-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('#menu').onclick=()=>$('#nav').classList.toggle('open');
-$('#msall').onclick=()=>{showAll=!showAll;$('#msall').textContent=showAll?'Hide all mark schemes':'Show all mark schemes';document.querySelectorAll('.ms').forEach(e=>e.classList.toggle('show',showAll))};
 const BANK='<a href="./#build">Question bank</a>';
 function practice(l){
  curQ=l.questions||[];
- return '<div class="kick">Lesson '+l.id.slice(1)+' · Practice &amp; mark schemes</div><h2 class="t">'+esc(l.title)+'</h2><div class="ar">'+esc(l.ar)+'</div><p><a href="#'+l.id+'">Read the lesson explanation</a> · <a href="./#browse-'+l.id.slice(1)+'">More questions in the bank</a></p><section class="card"><h3>Questions and mark schemes</h3><p>Try each question first. Open its mark scheme to check your answer.</p>'+curQ.map(qHTML).join('')+'</section>';
+ return '<div class="kick">Lesson '+l.id.slice(1)+' · Practice &amp; mark schemes</div><h2 class="t">'+esc(l.title)+'</h2><div class="ar">'+esc(l.ar)+'</div><p><a href="#'+l.id+'">Read the lesson explanation</a> · <a href="./#browse-'+l.id.slice(1)+'">More questions in the bank</a></p><section class="card"><h3>Questions and mark schemes</h3><p>Submit an answer to see feedback and its mark scheme.</p>'+curQ.map(qHTML).join('')+retryControl()+'</section>';
 }
 function navHTML(cur){
  let h='<a href="#home" class="'+(cur==='home'?'on':'')+'">Start here<small>ابدأ من هنا</small></a>';
@@ -98,9 +96,10 @@ function navHTML(cur){
 function qHTML(q,i){
  const b=q.bonus;let h='<div class="q'+(b?' bonus':'')+'" data-i="'+i+'"><div class="qh"><span class="tag'+(b?' b':'')+'">'+(b?'BONUS ★':'Q'+esc(q.id.split('-')[1]))+'</span><span>'+esc(q.id)+'</span><span>· '+q.marks+' mark'+(q.marks>1?'s':'')+'</span></div><div>'+q.q+'</div>';
  if(q.type==='mcq'){h+='<div class="opts">'+q.options.map((o,k)=>'<button class="opt" data-k="'+k+'">'+'ABCD'[k]+'&nbsp;&nbsp;'+o+'</button>').join('')+'</div><div class="fb"></div>'}
- else if(q.type==='num'){h+='<div class="numrow"><input type="text" inputmode="decimal" placeholder="your answer"><span>'+esc(q.unit||'')+'</span><button class="chk">Check</button><span class="fb"></span></div>'}
- else h+='<textarea placeholder="Write your answer, then compare with the mark scheme"></textarea>';
- h+='<div><button class="tms">Mark scheme</button></div><div class="ms'+(showAll?' show':'')+'"><table>'+q.ms.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+r[1]+' m</td><td>'+r[2]+'</td></tr>').join('')+'</table></div></div>';
+ else if(q.type==='num'){h+='<div class="numrow"><input type="text" inputmode="decimal" placeholder="your answer"><span>'+esc(q.unit||'')+'</span><button class="chk pri">Submit</button><span class="fb"></span></div>'}
+ else h+='<textarea placeholder="Write your answer here"></textarea>';
+ if(q.type==='num'&&q.marks>1)h+='<textarea class="lwork" placeholder="Show your working for method marks"></textarea>';
+ h+='<div class="lres" role="status"></div><div class="lact">'+(q.type==='written'?'<button class="pri lsub">Submit answer</button> <span class="muted lst">Compare your answer with the mark scheme after submitting.</span>':'')+'<button class="tms" style="display:none">Hide mark scheme</button></div><div class="ms"><table>'+q.ms.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+r[1]+' m</td><td>'+r[2]+'</td></tr>').join('')+'</table></div></div>';
  return h}
 let curQ=[];
 function lesson(l){
@@ -113,42 +112,73 @@ function lesson(l){
  if(l.traps&&l.traps.length)h+='<section class="card trapbox"><h3>Exam traps <span class="ar">أخطاء بتضيّع درجات</span></h3><ul class="traps">'+l.traps.map(t=>'<li>'+t+'</li>').join('')+'</ul></section>';
  if(l.example)h+='<section class="card exbox"><h3>Worked example <span class="ar">مثال محلول</span></h3><p><b>Q.</b> '+l.example.q+'</p><p><b>Answer.</b> '+l.example.a+'</p></section>';
  curQ=l.questions||[];
- if(curQ.length){h+='<section class="card"><h3>Practice in the past-paper style <span class="ar">تدريب بنفس أفكار الامتحانات</span></h3><p style="color:var(--mute);font-size:14px">The last two questions are <b>bonus</b> (harder, A* level). For more questions on this lesson, use the '+BANK+' and pick lesson '+l.id.slice(1)+'.</p>'+curQ.map(qHTML).join('')+'</section>'}
+ if(curQ.length){h+='<section class="card"><h3>Practice in the past-paper style <span class="ar">تدريب بنفس أفكار الامتحانات</span></h3><p style="color:var(--mute);font-size:14px">The last two questions are <b>bonus</b> (harder, A* level). For more questions on this lesson, use the '+BANK+' and pick lesson '+l.id.slice(1)+'.</p>'+curQ.map(qHTML).join('')+retryControl()+'</section>'}
  const i=L.indexOf(l),p=L[i-1],nx=L[i+1];
  h+='<div class="pager">'+(p?'<a class="btn" href="#'+p.id+'">← '+esc(p.title)+'</a>':'<span></span>')+(nx?'<a class="btn" href="#'+nx.id+'">'+esc(nx.title)+' →</a>':'<a class="btn" href="#review">Syllabus review →</a>')+'</div>';
  return h}
-const SUPD={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
-const PFX={'':1,k:1e3,M:1e6,G:1e9,m:1e-3,'µ':1e-6,'μ':1e-6,u:1e-6,n:1e-9,c:1e-2};
-const TSEC={s:1,sec:1,second:1,seconds:1,min:60,mins:60,minute:60,minutes:60,h:3600,hr:3600,hrs:3600,hour:3600,hours:3600,day:86400,days:86400,year:31536000,years:31536000};
-function parseAns(raw){let s=String(raw==null?'':raw).trim();if(!s)return null;
- s=s.replace(/[−–—]/g,'-').replace(/\s*[×xX*·]\s*10\s*\^?\s*\(?\s*([-+]?\d+)\s*\)?/,'e$1')
-  .replace(/\s*[×xX*·]\s*10\s*([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/,(m,e)=>'e'+e.replace(/./g,c=>SUPD[c]));
- s=s.replace(/^([-+]?)\s*10\s*\^\s*([-+]?\d+)/,'$11e$2');
- s=s.replace(/(\d)[ \u00a0\u202f,](?=\d{3}(?!\d))/g,'$1').replace(/(\d),(\d)/,'$1.$2');
- const m=s.match(/^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)/);if(!m)return null;
- const num=m[1],v=parseFloat(num);if(isNaN(v))return null;
- const mant=num.replace(/^[-+]/,'').split(/[eE]/)[0];let dg=mant.replace('.','').replace(/^0+/,'');if(mant.indexOf('.')<0)dg=dg.replace(/0+$/,'');
- return {v,sf:Math.max(1,dg.length),rest:s.slice(m[0].length).trim()}}
-function unitFactor(rest,u){rest=(rest||'').replace(/\s+/g,'').replace(/\.$/,'');u=(u||'').replace(/\s+/g,'');
- if(!rest||!u||u==='—'||rest===u)return 1;const rl=rest.toLowerCase(),ul=u.toLowerCase();
- if(TSEC[rl]&&TSEC[ul])return TSEC[rl]/TSEC[ul];
- const pw=b=>{const m=b.match(/^[a-zA-Zµμ]+?([²³]|\^?[23])?$/);if(!m||b.indexOf('/')>=0)return 1;return m[1]?(/2|²/.test(m[1])?2:3):1};
- for(const p in PFX)for(const q in PFX){if(p===q)continue;if(rest.startsWith(p)&&u.startsWith(q)){const b1=rest.slice(p.length),b2=u.slice(q.length);if(b1&&b1===b2&&b1!=='in'&&b1!=='inute'){const n=pw(b1);return Math.pow(PFX[p]/PFX[q],n)}}}
- return 1}
-function numOK(a,ans,tol,unit){const P=parseAns(a);if(!P)return null;ans=+ans;let v=P.v*unitFactor(P.rest,unit);
- if(unit==='%'&&Math.abs(v)<=1&&Math.abs(ans)>1)v*=100;
- if(/\/s(²|\^?2)/.test(unit||'')||/deceleration/i.test(unit||'')){v=Math.abs(v);ans=Math.abs(ans)}
- const t=tol==null?0.02:+tol,d=Math.abs(v-ans);if(d<=Math.abs(ans)*t+1e-12)return true;
- if(P.sf>=2&&v!==0){const place=Math.pow(10,Math.floor(Math.log10(Math.abs(v)))-P.sf+1);if(d<=place*0.5000001&&d<=Math.abs(ans)*0.05)return true}
- return false}
+const DIGITS='٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹';
+const SUPEXP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+const MULT={G:1e9,M:1e6,k:1e3,c:1e-2,m:1e-3,µ:1e-6,u:1e-6,n:1e-9,p:1e-12};
+const BASES={m:['length',1],g:['mass',.001],s:['time',1],Pa:['pressure',1],J:['energy',1],N:['force',1],W:['power',1],V:['voltage',1],A:['current',1],Ω:['resistance',1],Hz:['frequency',1],Bq:['activity',1],C:['charge',1],K:['kelvin',1]};
+const NAMED={second:'s',seconds:'s',sec:'s',minute:['time',60],minutes:['time',60],min:['time',60],hour:['time',3600],hours:['time',3600],h:['time',3600],hr:['time',3600],day:['time',86400],days:['time',86400],year:['time',31536000],years:['time',31536000],ohm:'Ω',ohms:'Ω',degree:'°',degrees:'°','°':['angle',1],'°C':['celsius',1],'%':['percentage',1]};
+function unitName(s){return String(s||'').trim().replace(/[−–]/g,'-').replace(/μ/g,'µ').replace(/[²³]/g,c=>'^'+SUPEXP[c]).replace(/\b(ohms?)\b/gi,'Ω').replace(/\s*\/\s*/g,'/').replace(/\s*([·⋅])\s*/g,' ').replace(/\s+/g,' ')}
+function unitAtom(s){
+ const m=/^(.+?)(?:\^?([23]))?$/.exec(s);if(!m)return null;let name=m[1],power=+(m[2]||1),v=Object.hasOwn(NAMED,name)?NAMED[name]:null;
+ if(typeof v==='string')name=v,v=null;
+ if(!v&&Object.hasOwn(BASES,name))v=BASES[name];
+ if(!v&&Object.hasOwn(MULT,name[0])&&Object.hasOwn(BASES,name.slice(1))&&name.slice(1)!=='K'){const b=BASES[name.slice(1)];v=[b[0],b[1]*MULT[name[0]]]}
+ return v?[v[0],v[1]**power,power]:null;
+}
+function unitSpec(s){const ds={},p=s.split('/');if(p.length>2)return null;let scale=1;for(let i=0;i<p.length;i++){const sign=i?-1:1;for(const a of p[i].split(' ')){const t=unitAtom(a);if(!t)return null;ds[t[0]]=(ds[t[0]]||0)+sign*t[2];scale*=t[1]**sign}}
+ return [Object.keys(ds).filter(k=>ds[k]).sort().map(k=>k+':'+ds[k]).join(';'),scale];}
+function compareNumber(raw,answer,tolerance,expectedUnit){
+ let s=String(raw??'').trim();if(!s)return {status:'blank'};
+ s=s.replace(/[٠-٩۰-۹]/g,c=>String(DIGITS.indexOf(c)%10)).replace(/٫/g,'.').replace(/٬/g,',').replace(/٪/g,'%').replace(/[−–—]/g,'-')
+ .replace(/\s*[×xX*·]\s*10\s*([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/,(m,e)=>'e'+[...e].map(c=>SUPEXP[c]).join(''))
+ .replace(/\s*[×xX*·]\s*10\s*\^\s*\(?\s*([-+]?\d+)\s*\)?/,'e$1')
+ .replace(/^(\+|-)?\s*10\s*\^\s*([-+]?\d+)/,(_,sg,e)=>(sg||'')+'1e'+e);
+ s=s.replace(/^([+-]?\d{1,3}(?:[ ,\u00a0\u202f]\d{3})+)(?!\d)/,a=>a.replace(/[ ,\u00a0\u202f]/g,'')).replace(/^(\+|-)?(\d+),(\d+)(?![\d,])/,(_,sg,a,b)=>(sg||'')+a+'.'+b);
+ const m=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)(.*)$/.exec(s);
+ if(!m||!Number.isFinite(+m[1]))return {status:'format'};
+ let v=+m[1],u=unitName(expectedUnit),r=unitName(m[2]);
+ if(r&&r!==u){const a=unitSpec(r),b=unitSpec(u);if(!a||!b||a[0]!==b[0])return {status:'unit'};v*=a[1]/b[1];}
+ const key=+answer,tol=tolerance==null?0:+tolerance;
+ if(!Number.isFinite(key)||!Number.isFinite(tol)||tol<0)return {status:'review'};
+ return {status:Math.abs(v-key)<=Math.abs(key)*tol+Number.EPSILON*8*Math.max(1,Math.abs(key))?'ok':'no'};
+}
+const numberFeedback={ok:'The numerical answer matches the key.',no:'The numerical answer does not match the key. Check the sign and value.',unit:'The unit entered does not match the unit shown. Check the unit and any conversion.',format:'Enter one number in decimal or scientific notation, with an optional unit.',blank:'No numerical answer entered.',review:'Check this against the numerical mark scheme.'};
+
+let activeLesson=null,lessonProgress={};
+function retryControl(){return '<div class="lretry"><p class="muted">Multiple choice and single-mark numbers are checked automatically. Compare written answers, drawings and multi-mark calculations with the model mark scheme.</p><button class="pri lrbtn" hidden>Retest my mistakes · امتحن في أخطائي</button></div>'}
+function lessonMisses(){return (activeLesson?.questions||[]).filter(q=>lessonProgress[q.id]===false)}
+function updateRetry(){const n=lessonMisses().length;document.querySelectorAll('.lrbtn').forEach(b=>{b.hidden=!n;b.textContent='Retest my mistakes · امتحن في أخطائي ('+n+')';b.onclick=retryLesson})}
+function retryLesson(){const list=lessonMisses();if(!list.length)return;curQ=list;
+ $('#main').innerHTML='<div class="kick">Retest · امتحن في أخطائي</div><h2>Lesson '+esc(activeLesson.id.slice(1))+' · Retest my mistakes</h2><p class="muted">Answer the questions where you previously lost marks.</p><button id="lrback">Back to lesson practice</button><section class="card">'+curQ.map(qHTML).join('')+retryControl()+'</section>';
+ $('#lrback').onclick=()=>{const h='#practice-'+activeLesson.id;if(location.hash===h)route();else location.hash=h};bind();scrollTo(0,0)}
 function bind(){
  document.querySelectorAll('.q').forEach(el=>{const q=curQ[+el.dataset.i];if(!q)return;
-  el.querySelector('.tms').onclick=()=>el.querySelector('.ms').classList.toggle('show');
-  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,f=el.querySelector('.fb');el.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));
-   if(k===q.answer){b.classList.add('right');f.className='fb ok';f.textContent='Correct'}else{b.classList.add('wrong');el.querySelector('.opt[data-k="'+q.answer+'"]').classList.add('right');f.className='fb no';f.textContent='Not quite. The answer is '+'ABCD'[q.answer]+'.'}});
-  const c=el.querySelector('.chk');if(c)c.onclick=()=>{const f=el.querySelector('.fb'),ok=numOK(el.querySelector('input').value,q.answer,q.tol,q.unit);
-   if(ok===null){f.className='fb no';f.textContent='Type a number';return}
-   f.className='fb '+(ok?'ok':'no');f.textContent=ok?'Correct (check your working with the mark scheme)':'Not correct yet. Try again or open the mark scheme.'}})}
+  const ms=el.querySelector('.ms'),tb=el.querySelector('.tms'),res=el.querySelector('.lres');
+  const reveal=()=>{ms.classList.add('show');tb.style.display='';tb.textContent='Hide mark scheme'};
+  const recorded=(ok)=>{lessonProgress[q.id]=ok;updateRetry()};
+  const manual=(summary,complete)=>{
+   if(complete)recorded(false);else delete lessonProgress[q.id];updateRetry();
+   const rows=ms.querySelectorAll('tr');let total=q.marks;
+   res.textContent=summary||'Compare your answer with each mark-scheme point. Award marks for matching meaning, not just keywords.';
+   const inps=[];q.ms.forEach((r,j)=>{const td=rows[j]?.lastElementChild;if(!td)return;const l=document.createElement('label'),sel=document.createElement('select');l.textContent=' Marks earned: ';sel.setAttribute('aria-label','Marks earned for '+r[0]);const top=new Option('Check this point','');sel.add(top);
+    for(let k=0;k<=r[1];k++)sel.add(new Option(k+(r[1]===1?(k?' · Earned':' · Not earned'):''),String(k)));l.append(sel);td.append(l);inps.push(sel)});
+   const counter=document.createElement('p');counter.className='muted';res.append(counter);
+   const count=()=>{const pending=inps.filter(x=>x.value==='').length,marks=inps.reduce((t,x)=>t+Number(x.value),0);counter.textContent=pending?pending+' mark-scheme '+(pending===1?'item needs':'items need')+' review.':'Your checked marks: '+marks+' / '+total;if(!pending)recorded(marks===total);else{delete lessonProgress[q.id];updateRetry()}};
+   for(const inp of inps)inp.onchange=count;count();reveal()};
+  tb.onclick=()=>{const on=ms.classList.toggle('show');tb.textContent=(on?'Hide':'Show')+' mark scheme'};
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,f=el.querySelector('.fb'),ok=k===q.answer;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(ok){b.classList.add('right');f.className='fb ok';f.textContent='Correct: '+q.marks+' / '+q.marks}else{b.classList.add('wrong');el.querySelector('.opt[data-k="'+q.answer+'"]').classList.add('right');f.className='fb no';f.textContent='Not correct: 0 / '+q.marks+'. The answer is '+'ABCD'[q.answer]+'.'}recorded(ok);reveal()});
+  const c=el.querySelector('.chk');if(c)c.onclick=()=>{const f=el.querySelector('.fb'),inp=el.querySelector('input'),w=el.querySelector('.lwork'),status=compareNumber(inp.value,q.answer,q.tol,q.unit).status;
+   if(status==='format'||(status==='blank'&&!w?.value.trim())){f.className='fb no';f.textContent=numberFeedback[status];return}
+   inp.readOnly=true;c.disabled=true;if(w)w.readOnly=true;
+   if(q.marks>1||status==='review'){manual(numberFeedback[status]+' Check each method or reasoning mark against the scheme.');return}
+   const ok=status==='ok';f.className='fb '+(ok?'ok':'no');f.textContent=numberFeedback[status]+' '+(ok?q.marks:0)+' / '+q.marks+'.';recorded(ok);reveal()};
+  const sb=el.querySelector('.lsub');if(sb)sb.onclick=()=>{const ta=el.querySelector('textarea'),st=el.querySelector('.lst');if(!ta.value.trim()){st.textContent='Write an answer first.';return}sb.remove();st.remove();ta.readOnly=true;manual('Award only points your answer earns. Equivalent wording can count. Do not count the same point twice.')}
+ });updateRetry()}
+
 const REVIEW=`<div class="kick">Review</div><h2 class="t">Syllabus &amp; language review</h2><div class="ar">المراجعة المنهجية واللغوية للمذكرة</div>
 <section class="card"><h3>What was checked</h3><p>Every lesson here was written against the <b>Pearson Edexcel International GCSE Physics (Modular) 4XPH1</b> specification. Unit 1 (paper 4WPH1/1P, 1 h 40 min, 90 marks) is lessons 1 to 8. Unit 2 (paper 4WPH2/1P, 1 h 40 min, 90 marks) is lessons 9 to 18. Both units are sat in June and November. The past-paper questions come from the classified booklet of 4PH1 Paper 1P/1PR (2019–2024): 283 questions, mapped to these lessons in the question bank.</p></section>
 <section class="card trapbox"><h3>Content in the booklet's summary sheets that is NOT on the Edexcel spec</h3><p>Students can skip these. They come from other boards (A level or other IGCSEs): <span class="ar">الحاجات دي مش مطلوبة في ايديكسل</span></p>
@@ -179,8 +209,8 @@ function home(){let h='<div class="hero"><h2>IGCSE Physics, the Edexcel way</h2>
  for(const [u,n] of [[1,'Unit 1'],[2,'Unit 2']]){h+='<h3>'+n+'</h3><div class="grid2">'+L.filter(x=>x.unit===u).map(l=>'<a class="lc" href="#'+l.id+'"><b>'+l.id.slice(1)+'. '+esc(l.title)+'</b><small class="ar">'+esc(l.ar)+'</small></a>').join('')+'</div>'}
  return h}
 function route(){const id=(location.hash||'#home').slice(1);navHTML(id);$('#nav').classList.remove('open');curQ=[];
- const p=/^practice-(L[1-9]\d*)$/.exec(id),l=L.find(x=>x.id===(p?p[1]:id));$('#main').innerHTML=l?(p?practice(l):lesson(l)):id==='review'?REVIEW:id==='resources'?RES:home();bind();scrollTo(0,0);
- try{window.claude&&claude.hot&&claude.hot.snapshot&&claude.hot.snapshot({view:id})}catch(e){}}
+ const p=/^practice-(L[1-9]\d*)$/.exec(id),l=L.find(x=>x.id===(p?p[1]:id));activeLesson=l||null;$('#main').innerHTML=l?(p?practice(l):lesson(l)):id==='review'?REVIEW:id==='resources'?RES:home();bind();scrollTo(0,0);
+ }
 fetch('lessons.json').then(r=>r.json()).then(d=>{L=d;addEventListener('hashchange',route);route()}).catch(()=>{$('#main').innerHTML='<p>Could not load the lessons. Reload the page.</p>'});
 </script>
 </body></html>
