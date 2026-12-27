@@ -1,3 +1,39 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkpoint 2: Lessons 1–6 | Fi El Geeb</title>
  <style>:root{color-scheme:light dark;--accent:#096677;--ink:#142834;--bg:#f1f7f8;--surface:#fff;--line:#c6dfe3;--sub:#43616e}@media(prefers-color-scheme:dark){:root{--accent:#7ce0ee;--ink:#e9f3f6;--bg:#101d28;--surface:#172734;--line:#365363;--sub:#b4c9d3}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}header{background:var(--surface);border-bottom:1px solid var(--line);padding:1rem max(1rem,calc((100vw - 48rem)/2));font-weight:700}main{max-width:50rem;margin:auto;padding:1.25rem 1rem 3rem}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.17;margin:.2em 0}p{color:var(--sub)}section{background:var(--surface);border:1px solid var(--line);border-radius:.85rem;margin-top:1rem;padding:1rem 1.15rem}h2{margin:.1em 0}a{color:var(--accent);text-underline-offset:.18em}ol{padding-left:1.55rem;margin:0}li a{display:block;padding:.44rem .18rem;min-height:2.75rem}.actions{display:flex;flex-wrap:wrap;gap:.6rem}.actions a{padding:.6rem .85rem;border:1px solid var(--accent);border-radius:.45rem;font-weight:600}</style></head>
- <body><header>FI EL GEEB · IGCSE PHYSICS</header><main><p>Edexcel International GCSE Physics (Modular)</p><h1>Checkpoint 2: Lessons 1–6</h1><p>Cumulative solutions and mock exam practice <span lang="ar" dir="rtl">· مراجعة تراكمية وامتحان تجريبي</span></p><section id="select-lessons"><h2>Choose lessons for your mock</h2><p>Build a practice exam from lessons 1–6, or open the full unit mocks.</p><div class="actions"><a href="./#set-2">Build a cumulative mock</a><a href="./#mocks">Full unit mock exams</a></div></section><section id="cumulative"><h2>Cumulative solutions</h2><ol><li><a href="lesson-1-solutions.html">Measurements, density and practical skills</a></li><li><a href="lesson-2-solutions.html">Speed, velocity, acceleration and motion graphs</a></li><li><a href="lesson-3-solutions.html">Forces, terminal velocity, momentum and moments</a></li><li><a href="lesson-4-solutions.html">Springs, Hooke&#x27;s law and elastic behaviour</a></li><li><a href="lesson-5-solutions.html">Electricity, circuits and mains safety</a></li><li><a href="lesson-6-solutions.html">Energy stores, work, power, efficiency and energy resources</a></li></ol></section></main></body></html>
+ <body><header>FI EL GEEB · IGCSE PHYSICS</header><main><p>Edexcel International GCSE Physics (Modular)</p><h1>Checkpoint 2: Lessons 1–6</h1><p>Cumulative solutions and mock exam practice <span lang="ar" dir="rtl">· مراجعة تراكمية وامتحان تجريبي</span></p><section id="select-lessons"><h2>Choose lessons for your mock</h2><p>Build a practice exam from lessons 1–6, or open the full unit mocks.</p><div class="actions"><a href="./#set-2">Build a cumulative mock</a><a href="./#mocks">Full unit mock exams</a></div></section><section id="cumulative"><h2>Cumulative solutions</h2><ol><li><a href="lesson-1-solutions.html">Measurements, density and practical skills</a></li><li><a href="lesson-2-solutions.html">Speed, velocity, acceleration and motion graphs</a></li><li><a href="lesson-3-solutions.html">Forces, terminal velocity, momentum and moments</a></li><li><a href="lesson-4-solutions.html">Springs, Hooke&#x27;s law and elastic behaviour</a></li><li><a href="lesson-5-solutions.html">Electricity, circuits and mains safety</a></li><li><a href="lesson-6-solutions.html">Energy stores, work, power, efficiency and energy resources</a></li></ol></section></main><!-- page counter: felgeeb -->
+<script>
+(function(){
+  var q=[], ready=false;
+  function send(name){
+    var p=location.pathname.replace(/index\.html$/,'')+' | '+name;
+    if(ready && window.goatcounter && window.goatcounter.count){
+      try{ window.goatcounter.count({path:p, title:document.title, event:true}); }catch(e){}
+    } else { q.push(p); }
+  }
+  function flush(){ ready=true; while(q.length){ var p=q.shift(); try{ window.goatcounter.count({path:p, title:document.title, event:true}); }catch(e){} } }
+  window.addEventListener('load', function(){ setTimeout(flush, 600); });
+  var used=false, answered=false, graded=false;
+  document.addEventListener('click', function(e){
+    var t=e.target; if(!t || !t.closest) return;
+    var el=t.closest('button,input,label,select,[role=button],[onclick]');
+    if(!el) return;
+    if(!used){ used=true; send('used'); }
+    if(!answered && (el.matches('input[type=radio],input[type=checkbox],label') || /opt|choice|mcq|answer/i.test((el.className||'')+' '+(el.id||'')))){ answered=true; send('answered'); }
+  }, true);
+  var base=new WeakMap();
+  function scan(){
+    if(graded) return;
+    var els=document.querySelectorAll('[id*=score i],[id*=mark i],[id*=result i],[id*=bres i],[id*=rep i],[class*=score i],[class*=result i]');
+    for(var i=0;i<els.length;i++){ var el=els[i], t=(el.textContent||'').trim();
+      if(!base.has(el)){ base.set(el,t); continue; }
+      if(t && t!==base.get(el)){ graded=true; send('graded'); return; }
+    }
+  }
+  try{ new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true,characterData:true}); }catch(e){}
+  ['grade','finish','check','checkAnswers','showResult','calcScore','addXp'].forEach(function(n){
+    try{ var f=window[n]; if(typeof f==='function' && !f.__gc){ var w=function(){ try{ if(!graded){graded=true; send('graded');} }catch(e){} return f.apply(this,arguments); }; w.__gc=1; window[n]=w; } }catch(e){}
+  });
+})();
+</script>
+<script data-goatcounter="https://felgeeb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
